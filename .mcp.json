@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "climb-shared-library": {
+      "type": "http",
+      "url": "https://climb-mk61.onrender.com/mcp"
+    }
+  }
+}

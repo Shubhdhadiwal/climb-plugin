@@ -1,0 +1,82 @@
+Sector,Item,Unit,Low,High,Price CLIMB uses (middle of the range),Currency,Source
+Energy,"Solar PV, installed",per kWp,45000,45000,45000,INR,Author Research
+Energy,Battery storage,per kWh,600,600,600,USD,Assumption. Replace with a local quote.
+Energy,Solar inverter replacement,per kWp,400,400,400,USD,Assumption.
+Energy,Energy-efficient pump,per kW,2903,2903,2903,INR,Author Research
+Energy,Smart energy meter,per meter,,,,,Enter local rate.
+Energy,"LED streetlight fitting, installed",per light,1500,1500,1500,MYR,Example value (example currency). Replace with a recent local tender price.
+Energy,Streetlight smart control unit,per unit,10204,10204,10204,MYR,Example value (example currency). Replace with a recent local tender price.
+Transport,Electric bus (12 m),per bus,15000000,15000000,15000000,INR,Author Research
+Transport,"Bus depot charger, installed",per charger,150000,150000,150000,USD,Assumption.
+Transport,Bus depot works,lump sum,5000000,5000000,5000000,USD,Assumption.
+Transport,Bus stop with passenger information display,per stop,852800,852800,852800,MYR,Example value (example currency). Replace with a recent local tender price.
+Transport,Public bike-sharing system,lump sum,18500000,18500000,18500000,MYR,Example value (example currency). Replace with a recent local tender price.
+Transport,Public EV charger,per charger,,,,,Enter local rate.
+Transport,Protected cycle lane,per km,10000000,15500000,12750000,INR,Author Research
+Transport,Footpath upgrade,per km,10000000,15500000,12750000,INR,Author Research
+Transport,Small electric vehicle (waste or service),per vehicle,66327,66327,66327,MYR,Example value (example currency). Replace with a recent local tender price.
+Transport,"Fleet charger, installed",per charger,20000,20000,20000,USD,Assumption.
+Solid waste,Biomethanation plant capacity,per tonne/day,2000000,2000000,2000000,INR,Author Research
+Solid waste,Composting plant capacity,per tonne/day,1000000,1000000,1000000,INR,Author Research
+Solid waste,Material recovery facility capacity,per tonne/day,1900000,1900000,1900000,INR,Author Research
+Buildings,Building green retrofit (full upgrade),per m²,2470,2470,2470,MYR,Example value (example currency). Replace with a recent local tender price.
+Buildings,Energy-only building retrofit,per m²,,,,,Enter local rate.
+Buildings,Cool roof coating,per m²,,,,,Enter local rate.
+Water and wastewater,Rainwater harvesting tank,per m³,,,,,Enter local rate.
+Water and wastewater,Smart water meter,per meter,,,,,Enter local rate.
+Water and wastewater,Water main replacement,per km,17000000,17000000,17000000,INR,Author Research
+Flooding and drainage,Flood storage (retention pond),per m³,120,120,120,USD,Assumption. Use local civil works rates.
+Flooding and drainage,Drainage network upgrade,per km,25000000,25000000,25000000,INR,Author Research
+Flooding and drainage,Permeable paving,per m²,,,,,Enter local rate.
+Flooding and drainage,Flood early warning station,per station,,,,,Enter local rate.
+Nature and green spaces,"Street tree, planted with 3 years of care",per tree,,,,,Enter local rate.
+Nature and green spaces,Urban park or green area,per hectare,8570000,8570000,8570000,INR,Author Research
+Nature and green spaces,Mangrove or wetland restoration,per hectare,,,,,Enter local rate.
+Heat,Cooling centre fit-out,per centre,,,,,Enter local rate.
+Heat,Shade structure,per m²,,,,,Enter local rate.
+Energy,"Wind power, installed",per kW,77000,77000,77000,INR,Author Research
+Energy,Energy-efficient pump set (small),per pump,250000,250000,250000,INR,Author Research
+General (any sector),Grid electricity price,per kWh,6.5,10.15,8.325,INR,Author Research
+General (any sector),Renewable electricity cost,per kWh,3.5,3.5,3.5,INR,Author Research
+Buildings,LED lamp (buildings),per lamp,300,300,300,INR,Author Research
+Buildings,Energy-efficient (BLDC) ceiling fan,per fan,4300,4300,4300,INR,Author Research
+Buildings,Energy-efficient refrigerator,per unit,30000,30000,30000,INR,Author Research
+Buildings,Energy-efficient air conditioner,per unit,45000,45000,45000,INR,Author Research
+Buildings,Water-efficient fixtures,per household,3000,3600,3300,INR,Author Research
+Buildings,Rooftop rainwater harvesting,per m² of roof,500,500,500,INR,Author Research
+Transport,Metro rail,per km,678000000,678000000,678000000,INR,Author Research
+Water and wastewater,Water treatment plant capacity,per MLD,6000000,15600000,10800000,INR,Author Research
+Water and wastewater,Groundwater recharge structure,per structure,500000,3000000,1750000,INR,Author Research
+Water and wastewater,"Water ATM (UV/RO, 500 litres an hour)",per unit,200000,200000,200000,INR,Author Research
+Water and wastewater,Sewer network,per km,4000000,4000000,4000000,INR,Author Research
+Water and wastewater,Tertiary treatment capacity,per MLD,10700000,10700000,10700000,INR,Author Research
+Water and wastewater,Decentralised wastewater treatment (DeWATS),per KLD,30000,110000,70000,INR,Author Research
+Flooding and drainage,Percolation well,per well,1600000,1600000,1600000,INR,Author Research
+Flooding and drainage,Natural stream or drain restoration,per km,31700000,31700000,31700000,INR,Author Research
+Nature and green spaces,Lake restoration,per hectare,1850000,1850000,1850000,INR,Author Research
+Nature and green spaces,Lake rejuvenation (whole lake),per lake,135000000,135000000,135000000,INR,Author Research
+Solid waste,Bio-CNG plant capacity,per tonne/day,1000000,1000000,1000000,INR,Author Research
+Solid waste,Refuse-derived fuel (RDF) plant capacity,per tonne/day,1000000,1000000,1000000,INR,Author Research
+Solid waste,Waste-to-energy plant capacity,per tonne/day,2200000,2200000,2200000,INR,Author Research
+Solid waste,C&D waste processing capacity,per tonne/day,460000,460000,460000,INR,Author Research
+Solid waste,Sanitary landfill,per hectare,13500000,13500000,13500000,INR,Author Research
+Housing and social,Affordable housing unit,per unit,1000000,1000000,1000000,INR,Author Research
+Housing and social,Night shelter for the urban poor,per shelter,125000,125000,125000,INR,Author Research
+Air quality,Air quality monitoring sensor,per sensor,1000000,1000000,1000000,INR,Author Research
+General (any sector),"Technical study, plan or policy",per study,,,,,Enter local rate (consultancy cost).
+General (any sector),Other works (lump sum),lump sum,,,,,Enter local rate.
+Flooding and drainage,"Flood embankment, dike or flood wall",per km,,,,,Enter local rate.
+Flooding and drainage,Bioswale or rain garden,per m²,,,,,Enter local rate.
+Flooding and drainage,Stormwater pumping station,per station,,,,,Enter local rate.
+Flooding and drainage,River or rain gauge station (automatic),per station,,,,,Enter local rate.
+Flooding and drainage,Automatic weather station,per station,,,,,Enter local rate.
+Flooding and drainage,CCTV flood monitoring camera,per camera,,,,,Enter local rate.
+Flooding and drainage,Warning siren or public alert unit,per unit,,,,,Enter local rate.
+Flooding and drainage,"Control room, software and data link",lump sum,,,,,Enter local rate.
+Heat,Cool pavement coating,per m²,,,,,Enter local rate.
+Heat,Green roof,per m²,,,,,Enter local rate.
+Nature and green spaces,Dense urban forest (Miyawaki method),per m²,,,,,Enter local rate.
+Housing and social,Flood-resilient home retrofit,per home,,,,,Enter local rate.
+Disaster risk management,Multipurpose flood or cyclone shelter,per shelter,,,,,Enter local rate.
+Disaster risk management,Landslide monitoring sensor,per sensor,,,,,Enter local rate.
+Nature and green spaces,"Visitor facilities at a nature site (trails, signs, toilets)",lump sum,,,,,Enter local rate.

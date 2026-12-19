@@ -1,0 +1,177 @@
+{
+ "about": "Stored values for the sample example, worked out with the same formulas as the CLIMB workbook (checked against the workbook on the real example). Used to check that the plugin still calculates the same.",
+ "values": {
+  "capex0": [
+   "Capital cost at base-year prices",
+   26550000.000000004
+  ],
+  "capex": [
+   "Capital cost in the start year",
+   27346500.000000004
+  ],
+  "kwh": [
+   "Electricity saved (kWh a year)",
+   725000.0
+  ],
+  "inflow": [
+   "Income and savings, year 1",
+   5546250.0
+  ],
+  "om": [
+   "Running costs, year 1",
+   410197.50000000006
+  ],
+  "surplus": [
+   "Operating surplus, year 1",
+   5136052.5
+  ],
+  "crr": [
+   "Cost recovery (times)",
+   13.520925895452798
+  ],
+  "npv": [
+   "NPV",
+   37251107.207714744
+  ],
+  "irr": [
+   "IRR",
+   0.2040669954268268
+  ],
+  "payback": [
+   "Simple payback (years)",
+   5.324419873044523
+  ],
+  "dpay": [
+   "Discounted payback (years)",
+   7
+  ],
+  "breakeven": [
+   "Break-even income, year 1",
+   2607083.052514559
+  ],
+  "vgf": [
+   "Grant needed to break even",
+   0
+  ],
+  "ghg": [
+   "GHG cut a year (tCO2e)",
+   514.75
+  ],
+  "ghgLife": [
+   "GHG cut over the life (tCO2e)",
+   12868.75
+  ],
+  "cpt": [
+   "Cost per tonne CO2e",
+   -6779.287501802213
+  ],
+  "enpv": [
+   "Economic NPV",
+   52759203.57022627
+  ],
+  "eirr": [
+   "Economic IRR",
+   0.2794398078216083
+  ],
+  "bcr": [
+   "Benefit-cost ratio",
+   2.6222061987719867
+  ],
+  "o0grant": [
+   "Own funds only: grant",
+   0.0
+  ],
+  "o0loan": [
+   "Own funds only: loan",
+   0.0
+  ],
+  "o0own": [
+   "Own funds only: own funds",
+   27346500.000000004
+  ],
+  "o0cap": [
+   "Own funds only: largest loan it can carry",
+   41088420.0
+  ],
+  "o0eirr": [
+   "Own funds only: return on own funds",
+   0.2040669954268268
+  ],
+  "o1grant": [
+   "Green loan: grant",
+   0.0
+  ],
+  "o1loan": [
+   "Green loan: loan",
+   21877200.000000004
+  ],
+  "o1own": [
+   "Green loan: own funds",
+   5469299.999999999
+  ],
+  "o1cap": [
+   "Green loan: largest loan it can carry",
+   26959542.47892909
+  ],
+  "o1eirr": [
+   "Green loan: return on own funds",
+   0.35982150927477485
+  ],
+  "o1minD": [
+   "Green loan: lowest DSCR",
+   1.26901275967427
+  ],
+  "o1maxDs": [
+   "Green loan: highest yearly repayment",
+   4047282.000000001
+  ],
+  "o2grant": [
+   "30% grant + loan: grant",
+   8203950.000000001
+  ],
+  "o2loan": [
+   "30% grant + loan: loan",
+   13673250.000000002
+  ],
+  "o2own": [
+   "30% grant + loan: own funds",
+   5469299.999999999
+  ],
+  "o2cap": [
+   "30% grant + loan: largest loan it can carry",
+   39906096.555287674
+  ],
+  "o2eirr": [
+   "30% grant + loan: return on own funds",
+   0.6653834949355707
+  ],
+  "o2minD": [
+   "30% grant + loan: lowest DSCR",
+   2.9654824489230314
+  ],
+  "o2maxDs": [
+   "30% grant + loan: highest yearly repayment",
+   1731945.0000000002
+  ],
+  "score": [
+   "Screening total (out of 24)",
+   3
+  ],
+  "bankn": [
+   "Bankability signals met (of 6)",
+   6
+  ],
+  "reading": [
+   "What the screen says",
+   "Pays for itself"
+  ],
+  "bestname": [
+   "Most suitable option",
+   "Green loan"
+  ],
+  "banklev": [
+   "Bankability",
+   "Strong"
+  ]
+ }
+}

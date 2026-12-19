@@ -1,0 +1,177 @@
+Country,Currency,Ember carbon intensity (tCO2e per MWh),Year,National factor (tCO2e per MWh),Factor CLIMB uses,Source of the factor used,Currency per USD
+Afghanistan,AFN,0.131,2024,,0.131,"Ember (2026), 2024: life-cycle carbon intensity",67.04793
+Albania,ALL,0.025,2024,,0.025,"Ember (2026), 2024: life-cycle carbon intensity",82.926466
+Algeria,DZD,0.633,2024,,0.633,"Ember (2026), 2024: life-cycle carbon intensity",139.244255
+Angola,AOA,0.185,2024,,0.185,"Ember (2026), 2024: life-cycle carbon intensity",928.752406
+Argentina,ARS,0.345,2024,,0.345,"Ember (2026), 2024: life-cycle carbon intensity",1628.0915
+Armenia,AMD,0.24,2024,,0.24,"Ember (2026), 2024: life-cycle carbon intensity",360.79453
+Australia,AUD,0.554,2024,0.59,0.59,"National Greenhouse Accounts Factors 2026, national scope 2 average. States differ: NSW 0.60, VIC 0.74, QLD 0.65, SA 0.21: type yours on City_Profile.",1.531354
+Austria,EUR,0.103,2024,0.167,0.167,"Umweltbundesamt, 2022 data (published 2025). Compiled by GreenCalculus (Nov 2026).",0.925379
+Azerbaijan,AZN,0.634,2024,,0.634,"Ember (2026), 2024: life-cycle carbon intensity",1.708081
+Bahamas,BSD,0.653,2024,,0.653,"Ember (2026), 2024: life-cycle carbon intensity",1
+Bahrain,BHD,0.902,2024,,0.902,"Ember (2026), 2024: life-cycle carbon intensity",0.376
+Bangladesh,BDT,0.696,2024,,0.696,"Ember (2026), 2024: life-cycle carbon intensity",124.904801
+Barbados,BBD,0.595,2024,,0.595,"Ember (2026), 2024: life-cycle carbon intensity",2
+Belarus,BYN,0.33,2024,,0.33,"Ember (2026), 2024: life-cycle carbon intensity",3.038518
+Belgium,EUR,0.127,2024,,0.127,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Belize,BZD,0.17,2024,,0.17,"Ember (2026), 2024: life-cycle carbon intensity",2
+Benin,XOF,0.584,2024,,0.584,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Bhutan,BTN,0.024,2024,,0.024,"Ember (2026), 2024: life-cycle carbon intensity",92.837188
+Bolivia,BOB,0.495,2024,,0.495,"Ember (2026), 2024: life-cycle carbon intensity",12.167024
+Bosnia and Herzegovina,BAM,0.601,2024,,0.601,"Ember (2026), 2024: life-cycle carbon intensity",1.809794
+Botswana,BWP,0.851,2024,,0.851,"Ember (2026), 2024: life-cycle carbon intensity",14.750777
+Brazil,BRL,0.106,2024,,0.106,"Ember (2026), 2024: life-cycle carbon intensity",5.710325
+Brunei,BND,0.892,2024,,0.892,"Ember (2026), 2024: life-cycle carbon intensity",1.294543
+Bulgaria,BGN,0.279,2024,,0.279,"Ember (2026), 2024: life-cycle carbon intensity",1.809794
+Burkina Faso,XOF,0.562,2024,,0.562,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Burundi,BIF,0.184,2024,,0.184,"Ember (2026), 2024: life-cycle carbon intensity",3027.913986
+Cambodia,KHR,0.539,2024,,0.539,"Ember (2026), 2024: life-cycle carbon intensity",4103.230134
+Cameroon,XAF,0.226,2024,,0.226,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Canada,CAD,0.185,2024,,0.185,"Ember (2026), 2024: life-cycle carbon intensity",1.436699
+Cape Verde,CVE,0.462,2024,,0.462,"Ember (2026), 2024: life-cycle carbon intensity",102.031855
+Chad,XAF,0.622,2024,,0.622,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Chile,CLP,0.26,2024,0.247,0.247,"Ministerio del Medio Ambiente (energy ministry figure), 2025. Compiled by GreenCalculus (Nov 2026).",1024.149419
+China,CNY,0.555,2024,0.531,0.531,"Ministry of Ecology and Environment, national average 2023 (CO₂ only). Compiled by GreenCalculus (Nov 2026).",6.688236
+Colombia,COP,0.298,2024,,0.298,"Ember (2026), 2024: life-cycle carbon intensity",3511.155037
+Congo,XAF,0.716,2024,,0.716,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Costa Rica,CRC,0.025,2024,,0.025,"Ember (2026), 2024: life-cycle carbon intensity",445.491059
+Cote d'Ivoire,XOF,0.405,2024,,0.405,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Croatia,EUR,0.171,2024,,0.171,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Cuba,CUP,0.643,2024,,0.643,"Ember (2026), 2024: life-cycle carbon intensity",24
+Cyprus,EUR,0.511,2024,,0.511,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Czechia,CZK,0.414,2024,,0.414,"Ember (2026), 2024: life-cycle carbon intensity",22.609163
+Democratic Republic of Congo,CDF,0.028,2024,,0.028,"Ember (2026), 2024: life-cycle carbon intensity",2318.525751
+Denmark,DKK,0.132,2024,,0.132,"Ember (2026), 2024: life-cycle carbon intensity",6.881177
+Djibouti,DJF,0.45,2024,,0.45,"Ember (2026), 2024: life-cycle carbon intensity",177.721
+Dominican Republic,DOP,0.568,2024,,0.568,"Ember (2026), 2024: life-cycle carbon intensity",62.024723
+Ecuador,USD,0.204,2024,,0.204,"Ember (2026), 2024: life-cycle carbon intensity",1
+Egypt,EGP,0.575,2024,,0.575,"Ember (2026), 2024: life-cycle carbon intensity",54.250799
+El Salvador,USD,0.113,2024,,0.113,"Ember (2026), 2024: life-cycle carbon intensity",1
+Equatorial Guinea,XAF,0.644,2024,,0.644,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Eritrea,ERN,0.578,2024,,0.578,"Ember (2026), 2024: life-cycle carbon intensity",15
+Estonia,EUR,0.343,2024,,0.343,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Eswatini,SZL,0.131,2024,,0.131,"Ember (2026), 2024: life-cycle carbon intensity",17.55603
+Ethiopia,ETB,0.023,2024,,0.023,"Ember (2026), 2024: life-cycle carbon intensity",162.713578
+Fiji,FJD,0.278,2024,,0.278,"Ember (2026), 2024: life-cycle carbon intensity",2.31767
+Finland,EUR,0.067,2024,0.031,0.031,"Statistics Finland, 2024. Compiled by GreenCalculus (Nov 2026).",0.925379
+France,EUR,0.04,2024,,0.04,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Gabon,XAF,0.523,2024,,0.523,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Gambia,GMD,0.667,2024,,0.667,"Ember (2026), 2024: life-cycle carbon intensity",75.187842
+Georgia,GEL,0.145,2024,,0.145,"Ember (2026), 2024: life-cycle carbon intensity",2.601215
+Germany,EUR,0.336,2024,0.353,0.353,"Umweltbundesamt, 2024 provisional (CO₂ only). Compiled by GreenCalculus (Nov 2026).",0.925379
+Ghana,GHS,0.469,2024,,0.469,"Ember (2026), 2024: life-cycle carbon intensity",12.02327
+Greece,EUR,0.322,2024,,0.322,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Guatemala,GTQ,0.301,2024,,0.301,"Ember (2026), 2024: life-cycle carbon intensity",7.696063
+Guinea,GNF,0.181,2024,,0.181,"Ember (2026), 2024: life-cycle carbon intensity",8928.857373
+Guinea-Bissau,XOF,0.625,2024,,0.625,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Guyana,GYD,0.645,2024,,0.645,"Ember (2026), 2024: life-cycle carbon intensity",210.810767
+Haiti,HTG,0.535,2024,,0.535,"Ember (2026), 2024: life-cycle carbon intensity",132.022944
+Honduras,HNL,0.322,2024,,0.322,"Ember (2026), 2024: life-cycle carbon intensity",27.042051
+Hong Kong,HKD,0.675,2024,,0.675,"Ember (2026), 2024: life-cycle carbon intensity",7.832036
+Hungary,HUF,0.184,2024,,0.184,"Ember (2026), 2024: life-cycle carbon intensity",340.460596
+Iceland,ISK,0.028,2024,,0.028,"Ember (2026), 2024: life-cycle carbon intensity",125.932376
+India,INR,0.705,2024,0.675,0.675,"CEA CO₂ Baseline Database v22 (Aug 2026), FY 2025-26, as reported by GreenCalculus; confirm in the CEA database. CO₂ only. (FY 2024-25: 0.710.)",92.839915
+Indonesia,IDR,0.68,2024,,0.68,"Ember (2026), 2024: life-cycle carbon intensity",18399.400914
+Iran,IRR,0.649,2024,,0.649,"Ember (2026), 2024: life-cycle carbon intensity",1946953.186313
+Iraq,IQD,0.683,2024,,0.683,"Ember (2026), 2024: life-cycle carbon intensity",1526.623092
+Ireland,EUR,0.271,2024,,0.271,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Israel,ILS,0.541,2024,,0.541,"Ember (2026), 2024: life-cycle carbon intensity",3.308554
+Italy,EUR,0.281,2024,,0.281,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Jamaica,JMD,0.563,2024,,0.563,"Ember (2026), 2024: life-cycle carbon intensity",159.308533
+Japan,JPY,0.483,2024,0.423,0.423,"METI Agency for Natural Resources and Energy, FY 2023 (CO₂ only). Compiled by GreenCalculus (Nov 2026).",161.429167
+Jordan,JOD,0.53,2024,,0.53,"Ember (2026), 2024: life-cycle carbon intensity",0.709
+Kazakhstan,KZT,0.802,2024,,0.802,"Ember (2026), 2024: life-cycle carbon intensity",467.210394
+Kenya,KES,0.085,2024,,0.085,"Ember (2026), 2024: life-cycle carbon intensity",130.168335
+Kiribati,AUD,0.5,2024,,0.5,"Ember (2026), 2024: life-cycle carbon intensity",1.531354
+Kuwait,KWD,0.635,2024,,0.635,"Ember (2026), 2024: life-cycle carbon intensity",0.31267
+Kyrgyzstan,KGS,0.119,2024,,0.119,"Ember (2026), 2024: life-cycle carbon intensity",87.910551
+Laos,LAK,0.232,2024,,0.232,"Ember (2026), 2024: life-cycle carbon intensity",22682.104341
+Latvia,EUR,0.134,2024,,0.134,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Lebanon,LBP,0.39,2024,,0.39,"Ember (2026), 2024: life-cycle carbon intensity",89500
+Liberia,LRD,0.316,2024,,0.316,"Ember (2026), 2024: life-cycle carbon intensity",164.176657
+Libya,LYD,0.827,2024,,0.827,"Ember (2026), 2024: life-cycle carbon intensity",6.537017
+Lithuania,EUR,0.116,2024,,0.116,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Luxembourg,EUR,0.132,2024,,0.132,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Madagascar,MGA,0.432,2024,,0.432,"Ember (2026), 2024: life-cycle carbon intensity",4620.605891
+Malawi,MWK,0.055,2024,,0.055,"Ember (2026), 2024: life-cycle carbon intensity",1747.224286
+Malaysia,MYR,0.6,2024,0.74,0.74,"Energy Commission, grid emission factor Peninsular Malaysia 2024 (provisional).",4.146529
+Maldives,MVR,0.612,2024,,0.612,"Ember (2026), 2024: life-cycle carbon intensity",15.507474
+Mali,XOF,0.539,2024,,0.539,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Malta,EUR,0.489,2024,,0.489,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Mauritania,MRU,0.512,2024,,0.512,"Ember (2026), 2024: life-cycle carbon intensity",41.15282
+Mauritius,MUR,0.642,2024,,0.642,"Ember (2026), 2024: life-cycle carbon intensity",46.583666
+Mexico,MXN,0.483,2024,0.444,0.444,"SEMARNAT, national electricity system factor 2024. Compiled by GreenCalculus (Nov 2026).",19.922427
+Moldova,MDL,0.634,2024,,0.634,"Ember (2026), 2024: life-cycle carbon intensity",18.558502
+Mongolia,MNT,0.811,2024,,0.811,"Ember (2026), 2024: life-cycle carbon intensity",3617.133355
+Montenegro,EUR,0.422,2024,,0.422,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Morocco,MAD,0.595,2024,,0.595,"Ember (2026), 2024: life-cycle carbon intensity",10.156158
+Mozambique,MZN,0.129,2024,,0.129,"Ember (2026), 2024: life-cycle carbon intensity",64.28072
+Myanmar,MMK,0.503,2024,,0.503,"Ember (2026), 2024: life-cycle carbon intensity",2111.975653
+Namibia,NAD,0.049,2024,,0.049,"Ember (2026), 2024: life-cycle carbon intensity",17.55603
+Nauru,AUD,0.6,2024,,0.6,"Ember (2026), 2024: life-cycle carbon intensity",1.531354
+Nepal,NPR,0.024,2024,,0.024,"Ember (2026), 2024: life-cycle carbon intensity",148.5395
+Netherlands,EUR,0.251,2024,,0.251,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+New Zealand,NZD,0.112,2024,0.079,0.079,"Ministry for the Environment, 2025 annual average. Compiled by GreenCalculus (Nov 2026).",1.861572
+Nicaragua,NIO,0.301,2024,,0.301,"Ember (2026), 2024: life-cycle carbon intensity",36.998787
+Niger,XOF,0.674,2024,,0.674,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Nigeria,NGN,0.496,2024,,0.496,"Ember (2026), 2024: life-cycle carbon intensity",1376.980312
+North Macedonia,MKD,0.51,2024,,0.51,"Ember (2026), 2024: life-cycle carbon intensity",57.183494
+Norway,NOK,0.03,2024,0.009,0.009,"NVE, 2025. Compiled by GreenCalculus (Nov 2026).",9.881673
+Oman,OMR,0.543,2024,,0.543,"Ember (2026), 2024: life-cycle carbon intensity",0.384497
+Pakistan,PKR,0.374,2024,,0.374,"Ember (2026), 2024: life-cycle carbon intensity",277.516714
+Palestine,ILS,0.414,2024,,0.414,"Ember (2026), 2024: life-cycle carbon intensity",3.308554
+Panama,PAB,0.221,2024,,0.221,"Ember (2026), 2024: life-cycle carbon intensity",1
+Papua New Guinea,PGK,0.514,2024,,0.514,"Ember (2026), 2024: life-cycle carbon intensity",4.539289
+Paraguay,PYG,0.025,2024,,0.025,"Ember (2026), 2024: life-cycle carbon intensity",6334.292639
+Peru,PEN,0.259,2024,,0.259,"Ember (2026), 2024: life-cycle carbon intensity",3.478457
+Philippines,PHP,0.622,2024,,0.622,"Ember (2026), 2024: life-cycle carbon intensity",64.152425
+Poland,PLN,0.608,2024,,0.608,"Ember (2026), 2024: life-cycle carbon intensity",4.130853
+Portugal,EUR,0.111,2024,,0.111,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Qatar,QAR,0.582,2024,,0.582,"Ember (2026), 2024: life-cycle carbon intensity",3.64
+Romania,RON,0.251,2024,,0.251,"Ember (2026), 2024: life-cycle carbon intensity",4.92402
+Russia,RUB,0.446,2024,,0.446,"Ember (2026), 2024: life-cycle carbon intensity",82.442164
+Rwanda,RWF,0.354,2024,,0.354,"Ember (2026), 2024: life-cycle carbon intensity",1486.650441
+Samoa,WST,0.375,2024,,0.375,"Ember (2026), 2024: life-cycle carbon intensity",2.842041
+Saudi Arabia,SAR,0.692,2024,,0.692,"Ember (2026), 2024: life-cycle carbon intensity",3.75
+Senegal,XOF,0.54,2024,,0.54,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Serbia,RSD,0.666,2024,,0.666,"Ember (2026), 2024: life-cycle carbon intensity",108.594255
+Seychelles,SCR,0.556,2024,,0.556,"Ember (2026), 2024: life-cycle carbon intensity",14.637016
+Sierra Leone,SLE,0.048,2024,,0.048,"Ember (2026), 2024: life-cycle carbon intensity",23.65877
+Singapore,SGD,0.499,2024,0.404,0.404,"Energy Market Authority, 2025 (CO₂ only). Compiled by GreenCalculus (Nov 2026).",1.294547
+Slovakia,EUR,0.097,2024,,0.097,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Slovenia,EUR,0.23,2024,,0.23,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Solomon Islands,SBD,0.636,2024,,0.636,"Ember (2026), 2024: life-cycle carbon intensity",8.12368
+Somalia,SOS,0.512,2024,,0.512,"Ember (2026), 2024: life-cycle carbon intensity",575.499746
+South Africa,ZAR,0.717,2024,0.96,0.96,"DFFE, National Generation Grid Emission Factor (Government Gazette, Sept 2026).",17.547879
+South Korea,KRW,0.416,2024,0.417,0.417,"Ministry of Climate, Energy and Environment, 2023. Compiled by GreenCalculus (Nov 2026).",1325.549175
+South Sudan,SSP,0.643,2024,,0.643,"Ember (2026), 2024: life-cycle carbon intensity",6135.770344
+Spain,EUR,0.146,2024,,0.146,"Ember (2026), 2024: life-cycle carbon intensity",0.925379
+Sri Lanka,LKR,0.378,2024,,0.378,"Ember (2026), 2024: life-cycle carbon intensity",332.858731
+Sudan,SDG,0.154,2024,,0.154,"Ember (2026), 2024: life-cycle carbon intensity",576.788853
+Suriname,SRD,0.322,2024,,0.322,"Ember (2026), 2024: life-cycle carbon intensity",37.675694
+Sweden,SEK,0.035,2024,,0.035,"Ember (2026), 2024: life-cycle carbon intensity",10.451384
+Switzerland,CHF,0.035,2024,,0.035,"Ember (2026), 2024: life-cycle carbon intensity",0.862824
+Syria,SYP,0.706,2024,,0.706,"Ember (2026), 2024: life-cycle carbon intensity",122.559902
+Taiwan,TWD,0.635,2024,0.467,0.467,"MOEA Energy Administration, 2025. Compiled by GreenCalculus (Nov 2026).",33.074063
+Tajikistan,TJS,0.071,2024,,0.071,"Ember (2026), 2024: life-cycle carbon intensity",9.32573
+Tanzania,TZS,0.345,2024,,0.345,"Ember (2026), 2024: life-cycle carbon intensity",2700.072253
+Thailand,THB,0.555,2024,0.437,0.437,"TGO, emission factor for electricity generation/consumption 2022 (T-VER).",33.947241
+Togo,XOF,0.423,2024,,0.423,"Ember (2026), 2024: life-cycle carbon intensity",606.978728
+Tonga,TOP,0.571,2024,,0.571,"Ember (2026), 2024: life-cycle carbon intensity",2.447058
+Trinidad and Tobago,TTD,0.682,2024,,0.682,"Ember (2026), 2024: life-cycle carbon intensity",6.806643
+Tunisia,TND,0.558,2024,,0.558,"Ember (2026), 2024: life-cycle carbon intensity",3.092417
+Turkey,TRY,0.47,2024,,0.47,"Ember (2026), 2024: life-cycle carbon intensity",51.174764
+Turkmenistan,TMT,1.306,2024,,1.306,"Ember (2026), 2024: life-cycle carbon intensity",3.520888
+Uganda,UGX,0.059,2024,,0.059,"Ember (2026), 2024: life-cycle carbon intensity",4238.700248
+Ukraine,UAH,0.25,2022,,0.25,"Ember (2026), 2022: life-cycle carbon intensity",45.270398
+United Arab Emirates,AED,0.468,2024,,0.468,"Ember (2026), 2024: life-cycle carbon intensity",3.6725
+United Kingdom,GBP,0.216,2024,0.131,0.131,"DESNZ/Defra GHG conversion factors 2026, UK electricity generation (location-based); 2025 value 0.177.",0.770878
+United States,USD,0.384,2024,0.35,0.35,"US EPA eGRID2023, U.S. total output emission rate 770.9 lb CO₂e/MWh. Use the eGRID subregion for your city.",1
+Uruguay,UYU,0.07,2024,,0.07,"Ember (2026), 2024: life-cycle carbon intensity",41.400454
+Uzbekistan,UZS,1.04,2024,,1.04,"Ember (2026), 2024: life-cycle carbon intensity",12199.155027
+Vanuatu,VUV,0.5,2023,,0.5,"Ember (2026), 2023: life-cycle carbon intensity",122.310253
+Venezuela,VES,0.086,2024,,0.086,"Ember (2026), 2024: life-cycle carbon intensity",939.3233
+Vietnam,VND,0.484,2024,0.681,0.681,"Grid emission factor 2024, study by Hanoi University of Science and Technology with the Ministry of Agriculture and Environment.",26044.032629
+Yemen,YER,0.592,2024,,0.592,"Ember (2026), 2024: life-cycle carbon intensity",237.770666
+Zambia,ZMW,0.12,2024,,0.12,"Ember (2026), 2024: life-cycle carbon intensity",21.529499
+Zimbabwe,ZWG,0.384,2024,,0.384,"Ember (2026), 2024: life-cycle carbon intensity",26.4833

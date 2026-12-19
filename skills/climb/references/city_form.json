@@ -1,0 +1,304 @@
+[
+ {
+  "section": "Needed to start"
+ },
+ {
+  "key": "city",
+  "label": "City name",
+  "type": "text",
+  "note": "",
+  "unit": ""
+ },
+ {
+  "key": "country",
+  "label": "Country",
+  "type": "country",
+  "note": "Needed before anything is worked out. Sets the grid factor, the currency and the electricity price.",
+  "unit": ""
+ },
+ {
+  "key": "lb",
+  "label": "Local body name",
+  "type": "text",
+  "note": "E.g. the municipal corporation or council.",
+  "unit": ""
+ },
+ {
+  "key": "rev",
+  "label": "Yearly revenue of the local body",
+  "type": "cur",
+  "note": "Used to test if loan repayments are affordable.",
+  "unit": ""
+ },
+ {
+  "section": "More about the city (optional)"
+ },
+ {
+  "key": "state",
+  "label": "State or province",
+  "type": "text",
+  "note": "",
+  "unit": ""
+ },
+ {
+  "key": "pop",
+  "label": "Population",
+  "type": "num",
+  "note": "Census or latest official estimate.",
+  "unit": "people"
+ },
+ {
+  "key": "hh",
+  "label": "Households",
+  "type": "num",
+  "note": "",
+  "unit": "households"
+ },
+ {
+  "key": "area",
+  "label": "Area",
+  "type": "num",
+  "note": "",
+  "unit": "km²"
+ },
+ {
+  "key": "poor",
+  "label": "Share of lower-income households",
+  "type": "pct",
+  "note": "",
+  "unit": ""
+ },
+ {
+  "key": "ghg",
+  "label": "City GHG emissions a year",
+  "type": "num",
+  "note": "Total from the city GHG inventory. If you fill in the inventory by sector below, its baseline total is used instead.",
+  "unit": "tCO₂e"
+ },
+ {
+  "key": "pop_yr",
+  "label": "Year of the population figure",
+  "type": "text",
+  "note": "Such as 2011 Census or 2025 estimate.",
+  "unit": ""
+ },
+ {
+  "key": "cap",
+  "label": "Climate action plan or targets",
+  "type": "text",
+  "note": "Such as the city climate action plan, its year and its target, for example net zero by 2050.",
+  "unit": ""
+ },
+ {
+  "key": "city_src",
+  "label": "Source of these figures",
+  "type": "text",
+  "note": "Such as the Census of India or the municipal website.",
+  "unit": ""
+ },
+ {
+  "key": "city_st",
+  "label": "Status of these figures",
+  "type": "st",
+  "note": "",
+  "unit": ""
+ },
+ {
+  "section": "Municipal finances (optional)"
+ },
+ {
+  "key": "budget",
+  "label": "Yearly budget of the local body",
+  "type": "cur",
+  "note": "Total of the revenue and capital accounts.",
+  "unit": ""
+ },
+ {
+  "key": "osr",
+  "label": "Own-source revenue a year",
+  "type": "cur",
+  "note": "Money the local body raises itself: property tax, user charges, fees and rents.",
+  "unit": ""
+ },
+ {
+  "key": "exp",
+  "label": "Yearly spending",
+  "type": "cur",
+  "note": "Revenue and capital spending.",
+  "unit": ""
+ },
+ {
+  "key": "debt",
+  "label": "Outstanding debt",
+  "type": "cur",
+  "note": "Loans and bonds still to be repaid.",
+  "unit": ""
+ },
+ {
+  "key": "dsv",
+  "label": "Debt repayments a year now",
+  "type": "cur",
+  "note": "Interest and principal paid each year on existing loans.",
+  "unit": ""
+ },
+ {
+  "key": "fin_yr",
+  "label": "Year of these figures",
+  "type": "text",
+  "note": "Such as 2024-25 actuals or 2025-26 budget.",
+  "unit": ""
+ },
+ {
+  "key": "fin_src",
+  "label": "Source of these figures",
+  "type": "text",
+  "note": "Such as the municipal budget book or audited accounts.",
+  "unit": ""
+ },
+ {
+  "key": "fin_st",
+  "label": "Status of these figures",
+  "type": "st",
+  "note": "",
+  "unit": ""
+ },
+ {
+  "section": "Services today (helps work out project sizes)"
+ },
+ {
+  "key": "wpc",
+  "label": "Waste per person a day",
+  "type": "num",
+  "note": "",
+  "unit": "kg"
+ },
+ {
+  "key": "lights",
+  "label": "Streetlights",
+  "type": "num",
+  "note": "",
+  "unit": "lights"
+ },
+ {
+  "key": "buses",
+  "label": "City buses",
+  "type": "num",
+  "note": "",
+  "unit": "buses"
+ },
+ {
+  "key": "drains",
+  "label": "Stormwater drain length",
+  "type": "num",
+  "note": "",
+  "unit": "km"
+ },
+ {
+  "key": "muni",
+  "label": "Electricity used by the local body a year",
+  "type": "num",
+  "note": "",
+  "unit": "MWh"
+ },
+ {
+  "key": "efLocal",
+  "label": "Local or state grid factor (optional)",
+  "type": "num",
+  "note": "Replaces the country figure.",
+  "unit": "tCO₂e/MWh"
+ },
+ {
+  "key": "ef2030",
+  "label": "Grid factor expected in 2030 (optional)",
+  "type": "num",
+  "note": "From the national electricity plan. With these, the cut from electricity changes year by year as the grid gets cleaner.",
+  "unit": "tCO₂e/MWh"
+ },
+ {
+  "key": "ef2040",
+  "label": "Grid factor expected in 2040 (optional)",
+  "type": "num",
+  "note": "",
+  "unit": "tCO₂e/MWh"
+ },
+ {
+  "key": "ef2050",
+  "label": "Grid factor expected in 2050 (optional)",
+  "type": "num",
+  "note": "",
+  "unit": "tCO₂e/MWh"
+ },
+ {
+  "section": "Climate data (optional)"
+ },
+ {
+  "key": "t_now",
+  "label": "Mean air temperature now",
+  "type": "num",
+  "note": "Yearly average, from the national weather service.",
+  "unit": "°C"
+ },
+ {
+  "key": "t_proj",
+  "label": "Projected mean air temperature",
+  "type": "num",
+  "note": "From a climate projection, such as the IPCC Interactive Atlas or a national climate assessment.",
+  "unit": "°C"
+ },
+ {
+  "key": "t_yr",
+  "label": "Year and scenario of the projection",
+  "type": "text",
+  "note": "For example: 2050, SSP2-4.5.",
+  "unit": ""
+ },
+ {
+  "key": "slr",
+  "label": "Sea level rise expected",
+  "type": "num",
+  "note": "For coastal cities.",
+  "unit": "cm"
+ },
+ {
+  "key": "slr_yr",
+  "label": "Year and scenario for sea level",
+  "type": "text",
+  "note": "For example: 2050, SSP2-4.5.",
+  "unit": ""
+ },
+ {
+  "key": "lst",
+  "label": "Land surface temperature, hottest month",
+  "type": "num",
+  "note": "From satellite data such as Landsat or MODIS. Higher than the air temperature in built-up areas.",
+  "unit": "°C"
+ },
+ {
+  "key": "rain",
+  "label": "Annual rainfall now",
+  "type": "num",
+  "note": "",
+  "unit": "mm"
+ },
+ {
+  "key": "rain_chg",
+  "label": "Projected change in annual rainfall",
+  "type": "pct",
+  "note": "Positive if wetter, negative if drier.",
+  "unit": ""
+ },
+ {
+  "key": "clim_src",
+  "label": "Source of these figures",
+  "type": "text",
+  "note": "",
+  "unit": ""
+ },
+ {
+  "key": "clim_st",
+  "label": "Status of these figures",
+  "type": "st",
+  "note": "",
+  "unit": ""
+ }
+]

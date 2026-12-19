@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLIMB results</title>
+<style>
+body{font-family:system-ui,Segoe UI,Arial,sans-serif;margin:0;background:#f6f7f5;color:#1d2b24}
+main{max-width:980px;margin:0 auto;padding:20px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:26px 0 10px;border-bottom:2px solid #14603f;padding-bottom:4px}
+.sub{color:#5b6b63;font-size:13px}
+.band{padding:14px 16px;border-radius:10px;font-weight:600;margin:14px 0}
+.g{background:#dff1e6;color:#0e5133}.y{background:#fbf0cc;color:#6b4e00}.r{background:#f8dcd8;color:#7a1d12}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.card{background:#fff;border:1px solid #dde3df;border-radius:10px;padding:10px 12px}
+.card b{display:block;font-size:19px;margin-top:4px}.card span{font-size:12px;color:#5b6b63}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}.row label{width:240px;font-size:14px}
+.row input[type=range]{flex:1;min-width:160px}.row output{width:70px;text-align:right;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}td,th{border:1px solid #dde3df;padding:6px 8px;text-align:right}
+td:first-child,th:first-child{text-align:left}.best{background:#dff1e6}
+svg{background:#fff;border:1px solid #dde3df;border-radius:10px;width:100%;height:auto}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0;font-size:14px}.note{font-size:12px;color:#5b6b63;margin-top:24px}
+button{border:1px solid #14603f;background:#fff;color:#14603f;border-radius:6px;padding:5px 10px;cursor:pointer}
+</style></head><body><main>
+<h1 id="t"></h1><div class="sub" id="s"></div>
+<div class="band" id="band"></div>
+<div class="cards" id="cards"></div>
+<h2>What if? Move the sliders</h2>
+<div class="sub">NPV, grant needed and economic NPV update exactly for these changes. Other results need a new run.</div>
+<div class="row"><label for="c">Capital cost</label><input id="c" type="range" min="-50" max="50" value="0"><output id="co">0%</output></div>
+<div class="row"><label for="i">Income and savings</label><input id="i" type="range" min="-50" max="50" value="0"><output id="io">0%</output></div>
+<div class="row"><label for="o">Running costs</label><input id="o" type="range" min="-50" max="50" value="0"><output id="oo">0%</output></div>
+<div class="row"><label for="k">Carbon credits sold, per tonne (<span class="cur"></span>)</label><input id="k" type="range" min="0" max="5000" step="50" value="0"><output id="ko">0</output></div>
+<div class="row"><button id="reset" type="button">Reset</button></div>
+<div class="cards" id="wcards"></div>
+<h2>30-year cash flow</h2>
+<svg id="chart" viewBox="0 0 900 300" role="img" aria-label="Net cash flow by year and cumulative cash flow"></svg>
+<div class="sub">Bars: net cash flow each year. Line: cumulative cash flow. <span class="cur"></span>, money of each year.</div>
+<h2>Funding options</h2>
+<table id="opts"></table>
+<div class="sub" id="best"></div>
+<h2>Bankability and screening</h2><ul id="sig"></ul><div class="sub" id="score"></div>
+<h2>Funding routes that usually suit</h2><ul id="routes"></ul>
+<h2>Inputs left at a CLIMB default</h2><ul id="defs"></ul>
+<p class="note">CLIMB, Climate Investment Modelling and Bankability. For early screening and education only. Not financial, investment or legal advice. Financing scenarios are illustrative and are not funding commitments. Check key figures against the CLIMB workbook or online tool before using them. CLIMB &copy; 2026 Shubh Dhadiwal, CC BY-NC 4.0.</p>
+</main>
+<script>
+const D=/*CLIMB_DATA*/null;
+const $=id=>document.getElementById(id);
+const f=(x,d=0)=>typeof x==='number'?x.toLocaleString(D.currency==='INR'?'en-IN':'en-US',{maximumFractionDigits:d,minimumFractionDigits:d}):String(x);
+const pc=x=>typeof x==='number'?(x*100).toFixed(2)+'%':String(x);
+const cur=D.currency||'';
+document.querySelectorAll('.cur').forEach(e=>e.textContent=cur);
+$('t').textContent=D.name||'CLIMB results';
+$('s').textContent=[D.city,D.country,'start '+D.start,'life '+D.life+' years',cur].filter(Boolean).join(' · ');
+function reading(npv,enpv){return npv>0?['Pays for itself','g']:enpv>0?['Good for society, needs a grant','y']:['Needs a rethink','r']}
+function band(npv,enpv){const [t,c]=reading(npv,enpv);$('band').textContent=t;$('band').className='band '+c}
+band(D.r.npv,D.r.enpv);
+const card=(l,v)=>`<div class="card"><span>${l}</span><b>${v}</b></div>`;
+$('cards').innerHTML=[
+ card('Capital cost (start year)',f(D.r.capex)+' '+cur),card('NPV at '+pc(D.dr),f(D.r.npv)+' '+cur),card('IRR',pc(D.r.irr)),
+ card('Payback',typeof D.r.payback==='number'?f(D.r.payback,1)+' years':D.r.payback),card('Grant needed to break even',f(D.r.vgf)+' '+cur),
+ card('Cost per tonne CO2e',typeof D.r.cpt==='number'?f(D.r.cpt)+' '+cur:D.r.cpt),card('Economic NPV',f(D.r.enpv)+' '+cur),
+ card('Lowest DSCR, most suitable option',D.bestDscr),card('Greenhouse gas cut',f(D.r.ghg,1)+' tCO2e a year')].join('');
+function upd(){const c=+$('c').value/100,i=+$('i').value/100,o=+$('o').value/100,k=+$('k').value;
+ $('co').textContent=(c>0?'+':'')+Math.round(c*100)+'%';$('io').textContent=(i>0?'+':'')+Math.round(i*100)+'%';$('oo').textContent=(o>0?'+':'')+Math.round(o*100)+'%';$('ko').textContent=f(k);
+ const S=D.sums;const npv=D.r.npv-c*S.cap+i*S.inc-o*S.run+k*S.ghg;const enpv=D.r.enpv-c*S.capE+i*S.incE-o*S.runE+k*S.ghgE;
+ band(npv,enpv);$('wcards').innerHTML=[card('NPV now',f(npv)+' '+cur),card('Grant needed now',f(Math.max(0,-npv))+' '+cur),card('Economic NPV now',f(enpv)+' '+cur)].join('')}
+['c','i','o','k'].forEach(id=>$(id).addEventListener('input',upd));
+$('reset').onclick=()=>{['c','i','o','k'].forEach(id=>$(id).value=0);upd()};upd();
+(function(){const W=900,H=300,P=50,rows=D.cf,n=rows.length;let mn=0,mx=0;rows.forEach(r=>{mn=Math.min(mn,r.net,r.cum);mx=Math.max(mx,r.net,r.cum)});if(mx===mn)mx=mn+1;
+ const y=v=>P/2+(H-P)*(mx-v)/(mx-mn),bw=(W-P-10)/n;let s=`<line x1="${P}" x2="${W-10}" y1="${y(0)}" y2="${y(0)}" stroke="#888"/>`;
+ rows.forEach((r,j)=>{const x=P+j*bw+1;s+=`<rect x="${x}" width="${bw-2}" y="${Math.min(y(0),y(r.net))}" height="${Math.abs(y(r.net)-y(0))}" fill="${r.net>=0?'#2e8c64':'#c0392b'}"><title>Year ${r.year}: ${f(r.net)}</title></rect>`;if(j%5===0)s+=`<text x="${x}" y="${H-6}" font-size="11">${r.year}</text>`});
+ s+=`<polyline fill="none" stroke="#e0b030" stroke-width="3" points="${rows.map((r,j)=>(P+j*bw+bw/2)+','+y(r.cum)).join(' ')}"/>`;
+ [mx,0,mn].forEach(v=>s+=`<text x="2" y="${y(v)+4}" font-size="10">${f(v/1e6,1)}m</text>`);$('chart').innerHTML=s})();
+$('opts').innerHTML='<tr><th>Option</th><th>Grant</th><th>Loan</th><th>Own funds</th><th>Rate, years</th><th>Lowest DSCR</th><th>Loan test</th></tr>'+
+ D.opts.map(o=>`<tr class="${o.best?'best':''}"><td>${o.name}${o.best?' (most suitable)':''}</td><td>${f(o.grant)}</td><td>${f(o.loan)}</td><td>${f(o.own)}</td><td>${pc(o.r)}, ${o.t}</td><td>${typeof o.minD==='number'?f(o.minD,2):o.minD}</td><td>${o.reading}</td></tr>`).join('');
+$('best').textContent='Most suitable: '+D.r.best+'. Rule: of the options that work, the smallest grant, then the smallest own funds.';
+$('sig').innerHTML=Object.entries(D.sc.signals).map(([k,v])=>`<li>${v==='Yes'?'✔':'○'} ${k}</li>`).join('');
+$('score').textContent='Bankability: '+D.sc.bankability+' ('+D.sc.signals_met+' of 6). Screening score: '+D.sc.total+' of 24'+(D.sc.unscored?' ('+D.sc.unscored+' criteria not scored yet)':'')+'.';
+$('routes').innerHTML=D.routes.map(r=>`<li>${r}</li>`).join('');
+$('defs').innerHTML=D.defaults.length?D.defaults.map(r=>`<li>${r}</li>`).join(''):'<li>None</li>';
+</script></body></html>

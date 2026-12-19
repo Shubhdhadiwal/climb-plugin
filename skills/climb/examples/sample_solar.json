@@ -1,0 +1,48 @@
+{
+ "source": "Made-up example for testing the plugin. Not a real city's figures.",
+ "inputs": {
+  "name": "Sample town: solar PV at water pumping (500 kWp)",
+  "city": "Sample town",
+  "country": "India",
+  "sector": "Energy",
+  "action": "Installation of solar PV at water supply facilities",
+  "owner": "Sample town municipal water supply",
+  "start": 2027,
+  "pyear": 2026,
+  "life": 25,
+  "size": 500,
+  "unit": "kWp",
+  "uc": 45000,
+  "pvkwp": 500,
+  "pvy": 1450,
+  "tariff": 7.5,
+  "mnt": 0.015,
+  "ef": 0.71,
+  "options": [
+   {
+    "name": "City's own budget",
+    "g": 0,
+    "l": 0,
+    "instr": "None (own funds)",
+    "r": 0,
+    "t": 10
+   },
+   {
+    "name": "Green loan",
+    "g": 0,
+    "l": 0.8,
+    "instr": "Green loan with interest subsidy",
+    "r": 0.085,
+    "t": 10
+   },
+   {
+    "name": "30% grant + loan",
+    "g": 0.3,
+    "l": 0.5,
+    "instr": "Concessional finance or low-cost project debt",
+    "r": 0.06,
+    "t": 15
+   }
+  ]
+ }
+}
