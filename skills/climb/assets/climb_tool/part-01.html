@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLIMB | Climate Investment Modelling and Bankability</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 44 44%22%3E%3Cpath d=%22M6 38C6 18 19 6 40 6c0 21-12 32-34 32z%22 fill=%22%23176b42%22/%3E%3Cpath d=%22M6 38L28 16%22 stroke=%22%23f1d600%22 stroke-width=%223%22/%3E%3C/svg%3E">
+<meta name="claude:search" content="A guided web tool for cities to screen and structure climate investment projects. Users fill in a city profile, add projects step by step, and see in plain language whether each project pays for itself, how much grant it needs and whether a loan can be repaid, with what-if sliders on the dashboard and pop-up definitions of financial terms. Includes libraries of climate actions, finance instruments, unit costs, grid emission factors and exchange rates that users can extend with their own items, saved per user and exportable to Excel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1a1a19);--ink:light-dark(#17231c,#efefea);--mute:light-dark(#5f5f5a,#a9a9a2);--plane:light-dark(#d8d8d4,#2b2b29);--soft:light-dark(#f1f1ee,#232321);--line:light-dark(#c9c9c4,#3d3d3a);--acc:#f1d600;--good:light-dark(#176b42,#6fcf8a);--bad:light-dark(#b3261e,#ff8a80);--warn:light-dark(#8a5a00,#f2c14e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:600}h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:19px;margin-top:1.3em}
+a{color:inherit}button,input,select,textarea{font:inherit;color:inherit}.scroll{overflow-x:auto}html{scroll-padding-top:80px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+.mute{color:var(--mute)}.note{font-size:13px;color:var(--mute)}.good{color:var(--good)}.bad{color:var(--bad)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+.sitefoot{padding-top:28px;padding-bottom:56px;margin-top:12px;line-height:1.75;overflow-wrap:anywhere;word-break:normal;max-width:min(1240px,100vw);box-sizing:border-box}.sitefoot p{margin:0 0 .7em}.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:18px 28px;padding:0 0 20px;margin:0 0 20px;border-bottom:1px solid var(--line)}.fcols div{display:flex;flex-direction:column;align-items:flex-start;gap:4px}.fcols b{color:var(--ink);font-size:15px;margin-bottom:4px}.fcols a,.fcols .linkbtn{color:var(--ink);font-size:15px;text-decoration:none;padding:2px 0}.fcols a:hover,.fcols .linkbtn:hover{text-decoration:underline}.sitefoot a{overflow-wrap:anywhere}
+:root{--cream:light-dark(#f4f4ef,#161d19);--deep:#0e2a21;--deep2:#145c43;--gold:#e0b23a}
+h1,h2,h3,h4,h5,.kick,.stair b,.abn,.kpi b,.verdict,.tni,.view details>summary,.dlgbox h3,.brand,.ftl b{font-family:"Space Grotesk","Hanken Grotesk",system-ui,sans-serif}
+h2,h3{letter-spacing:-.01em}
+.kick{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:0 0 8px}.kick.gold{color:var(--gold)}.kick.mute2{color:var(--mute)}
+.phd{background:var(--cream);border-radius:16px;padding:clamp(18px,3vw,30px) clamp(16px,3vw,30px);margin:0 0 20px}.phd>p:last-child,.phd>div>p:last-child{margin-bottom:0}.phdrow{align-items:flex-end;gap:12px}
+.card{border-radius:14px}.plane{border-radius:14px}
+.abw2{display:grid;gap:0}
+.abx,.absub{margin-inline:calc(50% - 50vw);padding-inline:max(clamp(16px,4vw,48px),calc(50vw - 600px))}.abx{padding-block:clamp(30px,5vw,64px);background:var(--cream)}
+.abx h2{font-size:clamp(26px,3.4vw,40px);line-height:1.1;margin:0 0 14px}
+.absub{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:flex-end;padding-block:10px;border-bottom:1px solid var(--line);background:var(--bg)}
+.absub button{background:none;border:0;font:inherit;font-size:14px;color:var(--ink);cursor:pointer;padding:6px 0}.absub button:hover{color:var(--green);text-decoration:underline}
+.abhero2{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.abhero2 h2{font-size:clamp(34px,4.6vw,54px);line-height:1.05}.ablead{font-size:clamp(17px,1.5vw,19px)}
+.abcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;color:var(--ink);text-decoration:none;text-align:left;font:inherit;display:block}
+a.abcard:hover,button.abcard:hover,a.abcard:focus-visible,button.abcard:focus-visible{border-color:var(--green);box-shadow:0 6px 18px rgba(0,0,0,.07)}
+button.abcard{cursor:pointer;width:100%}
+.abcard h3{font-size:17px;margin:12px 0 6px}.abcard p{font-size:14px;color:var(--mute);margin:0}.abcard>svg{color:var(--green)}
+.abstair{padding:22px}.stair{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:end;height:200px;margin:8px 0 12px}
+.stair a{display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:6px;text-decoration:none;font-size:13px;font-weight:600;line-height:1.25}
+.stair b{font-size:16px}.stair .s1{height:34%;background:#cfe3d6;color:#17231c}.stair .s2{height:56%;background:#9fcab2;color:#17231c}.stair .s3{height:78%;background:#2f7d5b;color:#fff}.stair .s4{height:100%;background:var(--deep);color:#fff}.stair .s4 b{color:var(--gold)}
+.stair a:hover,.stair a:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.abwhite{background:var(--bg);border-block:1px solid var(--line)}
+.ab2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
+.abdf{margin:16px 0 8px;font-size:14px}.abchips{display:flex;flex-wrap:wrap;gap:8px}.abchips span{background:var(--gsoft);border-radius:999px;padding:6px 12px;font-size:13px}
+.abcaps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.abdark{background:var(--deep);color:#e8efe9}.abdark h2{color:#fff}.abdl{color:#bccbc1;margin:0 0 22px}
+.abstg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.abdark .abst{display:flex;flex-direction:column;gap:8px;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:18px;background:rgba(255,255,255,.02);color:#c9d6cd;text-decoration:none;font-size:13.5px;line-height:1.45}
+.abdark .abst:hover,.abdark .abst:focus-visible{border-color:var(--gold);background:rgba(255,255,255,.05)}
+.abdark .abn{font-size:30px;font-weight:600;color:var(--gold);line-height:1}.abdark .abst b{font-size:18px;color:#fff}.abdark .abst strong{color:#fff;font-size:13.5px}
+.abo{margin-top:auto;border-top:1px solid rgba(255,255,255,.14);padding-top:12px;color:#fff}.abo i{display:block;font-style:normal;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+.abtools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0 34px}.abtools .abcard h3{margin-top:0}
+.ablim{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(18px,3vw,40px);background:light-dark(#faf3e1,#2a2516);border:1px solid light-dark(#efe0b6,#4a4128);border-radius:16px;padding:clamp(18px,3vw,30px)}
+.ablim svg{color:#9a6b00;width:30px;height:30px}.ablim h2{font-size:clamp(22px,2.4vw,28px);margin:10px 0}.ablim p{font-size:14px}
+.ablim ul{list-style:none;margin:0;padding:0}.ablim li{padding:12px 0;border-bottom:1px solid light-dark(#ecdcae,#4a4128);font-size:14px}.ablim li:last-child{border-bottom:0}
+.abcta{background:var(--deep2);color:#e3efe7;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}.abcta h2{color:#fff}
+.abctab{display:grid;gap:8px}.abcta2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.abctab .btn{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.7);justify-content:center;text-align:center}.abctab .btn.abw1{background:#fff;color:#17231c;border-color:#fff}
+.abfoot{background:var(--deep);color:#bccbc1;font-size:14px}.abfoot a,.abfoot .linkbtn{color:#fff}.abfoot b,.abwhite2{color:#fff}
+.abbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:28px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+.fdav{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;margin:4px 0 12px;cursor:pointer;font:inherit;color:inherit;text-align:left}
+.fdav img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--gold)}.fdav b{display:block;color:#fff;font-size:16px}.fdav span{font-size:13px}
+.fdav:hover b,.fdav:focus-visible b{text-decoration:underline}
+.ctside .fdav b{color:var(--ink)}
+.ctw{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}.ctside{display:grid;gap:12px}.ctside .abcard p{color:var(--ink)}
+.ctf2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:900px){.abhero2,.ab2,.abcta,.ablim,.ctw{grid-template-columns:minmax(0,1fr)}.abcaps{grid-template-columns:repeat(2,minmax(0,1fr))}.abstg{grid-template-columns:repeat(2,minmax(0,1fr))}.abtools{grid-template-columns:repeat(2,minmax(0,1fr))}.absub{justify-content:flex-start}}
+@media(max-width:560px){.abcaps,.abstg,.abtools,.ctf2,.abcta2{grid-template-columns:minmax(0,1fr)}.stair{height:170px}.stair a{font-size:11.5px;padding:7px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="pal">
+.stof{font-size:13px;color:var(--mute);margin:0 0 2px}.stof .tag{margin-left:6px}.tag.need{border-color:var(--ink);color:var(--ink);font-weight:600}
+.snext{margin-top:14px;gap:10px;align-items:center;flex-wrap:wrap}.snext .note{margin:0}
+.mchoose{gap:8px;margin:0 0 2px}.mchoose .btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ovw{border:1px solid var(--line);padding:10px 14px;margin:12px 0}.ovw h4{margin:0 0 4px}
+.fitb{border:1px solid var(--line);padding:8px 14px;margin:0 0 14px}.fitb td select{min-width:130px}
+.plainb{border:1px solid var(--line);padding:10px 14px;margin:14px 0}.plainb h3{margin:0 0 6px}.plainb ul{margin:0;padding-left:1.2em}.plainb li{margin:4px 0}
+.mix .mrow{margin:10px 0}.mbar{display:flex;height:16px;border:1px solid var(--line);background:var(--bg);margin:4px 0}.mbar i{display:block;height:100%}.mleg i{display:inline-block;width:12px;height:12px;margin:0 4px 0 10px;vertical-align:-1px;border:1px solid var(--line)}.mleg i:first-child{margin-left:0}
+.wfo{gap:6px;margin:4px 0 8px}.wfo .btn.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wf{display:grid;gap:4px}.wfr{display:grid;grid-template-columns:minmax(110px,38%) 1fr auto;gap:8px;align-items:center;font-size:13px}.wfr.tot{font-weight:600}.wfr b{font-variant-numeric:tabular-nums;white-space:nowrap}.wt{position:relative;height:16px}.wt i{position:absolute;top:2px;bottom:2px;display:block}.wfr.tot .wt i{outline:1px solid var(--ink)}.wt em{position:absolute;top:0;bottom:0;border-left:1px dashed var(--mute)}
+.pipeg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin-top:8px}.pipeg>div{border:1px solid var(--line);padding:10px 12px}.pipeg h4{margin:0 0 4px}.pipeg ul{margin:6px 0 0;padding-left:1.1em}.pipeg a{font-weight:600}
+.pcard .opn{display:inline-block;margin-top:10px;color:var(--green,#176b42);font-weight:600;text-decoration:underline;text-underline-offset:3px}.pcard .opn:hover{color:#278653}
+
+:root{--bg:light-dark(#ffffff,#121915);--ink:light-dark(#17231c,#edf2ee);--mute:light-dark(#68756d,#a7b3ab);--plane:light-dark(#edf3ed,#1d2821);--soft:light-dark(#f3f7f3,#1a231d);--line:light-dark(#dce4de,#34413a);--acc:#f1d600;--good:light-dark(#176b42,#6fcf8a);--green:light-dark(#176b42,#7fd3a0);--gbtn:#176b42;--gsoft:light-dark(#eaf3ed,#1f3328);--lime:#a7c957}
+body{font-family:"Hanken Grotesk",Inter,system-ui,sans-serif}
+.bword{color:var(--green);font-weight:800}
+nav.tabs{gap:4px}nav.tabs a{border-bottom:0;border-radius:8px;color:var(--mute);font-weight:600;margin-block:4px;min-height:40px}nav.tabs a:hover,nav.tabs a[aria-current=page]{background:var(--gsoft);color:var(--green);border-color:transparent}
+.btn{border:1px solid var(--line);border-radius:8px;color:var(--green);background:var(--bg)}.btn:hover{background:var(--gsoft)}
+.btn.pri{background:var(--gbtn);border-color:var(--gbtn);color:#fff}.btn.pri:hover{background:#105433}
+.btn.on{background:var(--gsoft);color:var(--green);border:2px solid var(--green)}
+input,select,textarea{border-radius:8px}input:focus,select:focus,textarea:focus{outline:2px solid #a8cfb5;border-color:#278653}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.i:focus-visible,.pcard:focus-visible{outline:3px solid #a8cfb5}
+input[type=checkbox],input[type=radio],input[type=range],.qc label input[type=range]{accent-color:#176b42}
+.i{background:var(--gbtn);color:#fff}
+.card,.kpi,.qs>div,.covcard,.qc,.qcout,.clink,.nchint,.plane,.gb .box,.empty{border-radius:13px}
+.kpis{gap:12px;padding:0}.kpi{margin:0}
+.pcard{border-radius:13px;border-top-width:6px}.pgh{grid-column:1/-1;margin:10px 0 0;font-size:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:4px}.pgh:first-child{margin-top:0}.pcard .ploc{margin:-4px 0 6px}.pcard.sel{outline:3px solid var(--green)}
+.covcard,.qc,.ncard{border:1px solid var(--line)}.ncard{border-radius:13px;background:var(--gsoft)}
+.covtap .covcard{border-color:var(--acc)}
+.verdict{border-radius:11px}
+.cov h1 .cname{color:var(--green)}
+.how div{border-top:2px solid var(--line)}.how span{background:var(--gsoft);color:var(--green)}.how a:hover span{background:var(--gbtn);color:#fff}
+.gb nav button{border-left-color:var(--line)}.gb nav button:hover{border-color:#278653;color:var(--green)}.gb article h3{border-top-color:var(--line)}
+.askbtn{background:var(--gbtn);color:#fff;border-radius:30px}.askp{border:1px solid var(--line);border-radius:14px}.askm{border-radius:10px}.askm.u{background:var(--gbtn);color:#fff}
+.tag.fh{background:#dcece1;color:#176b42}
+.tour{border-radius:12px}
+</style>
+<style>
+.cacts{gap:12px}.cacts .btn{min-height:52px;font-size:17px;padding:0 22px}
+.fbtn{flex:none;align-self:center;border:1px solid var(--ink);background:var(--bg);padding:6px 10px;min-height:40px;cursor:pointer;font-size:14px;font-weight:600}.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+#pbody.focus .step:not(.cur){display:none}.snav button.on{outline:2px solid var(--ink);outline-offset:-2px;font-weight:600}
+.ico{width:18px;height:18px;vertical-align:-4px;flex:none;margin-right:5px;display:inline-block}.pcard>.ico{width:22px;height:22px;margin:0 6px 0 0;vertical-align:middle}
+.why{border-left:4px solid var(--good);padding:8px 12px;background:var(--soft);margin:6px 0 10px;font-size:15px}
+.cnote{margin:6px 0 0}.kv b small.u{font-size:13px;font-weight:400;color:var(--mute)}
+.vchk{margin:10px 0;font-size:14px}.vchk summary{font-weight:600}.vchk ul{margin:6px 0;padding-left:1.1em}.vchk li{margin:4px 0}.vchk .btn{margin-left:6px}
+.vt-miss{background:#fde8e6;color:#b3261e}.vt-inc{background:#fff4c2;color:#5c4a00}.vt-unr{background:#e8eefc;color:#1d3d8f}
+h4.rg{margin:12px 0 4px;font-size:15px}
+.dnuts{display:flex;flex-wrap:wrap;gap:10px 18px;margin:6px 0 12px}.dnut{margin:0;text-align:center;font-size:13px;width:118px}.dnut figcaption{line-height:1.25;margin-top:2px}
+.mleg .ico{width:15px;height:15px;margin-right:2px}
+.lfil{gap:10px;align-items:end;margin-bottom:10px}.lfil .fgrp{display:grid;gap:2px;font-size:13px}.lfil select{max-width:240px}
+.tag.st{font-size:11px}
+.wrow td{font-size:12px}
+.cmpt td{vertical-align:top}
+@media (min-width:700px) and (max-width:1180px){.split{gap:18px}.kv b{font-size:19px}.snav button{padding:6px 8px;font-size:13px}.cacts .btn{font-size:16px}}
+@media (min-width:961px) and (max-width:1180px){.split{grid-template-columns:minmax(0,1fr) minmax(300px,.85fr)}}
+@media (pointer:coarse){.btn,.snav button,.fbtn,select,input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:44px}}
+</style>
+<style>.asplace{margin:2px 0 0;font-weight:600;color:var(--green,#176b42)}.asplace:empty{display:none}.aschips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.aschips button{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:16px;padding:5px 11px;font:inherit;font-size:13px;line-height:1.2;cursor:pointer;min-height:32px}.aschips button:hover{border-color:#278653;color:#176b42}</style>
+</head>
+<body>
+<style>
+header.top{border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.bar{display:flex;align-items:center;gap:14px;padding-block:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;flex:none;height:44px;text-decoration:none;color:var(--ink)}.bword{font-size:20px;font-weight:700;letter-spacing:.06em}@media(max-width:560px){.bword{display:none}}.brand svg{width:36px;height:36px;display:block}
+nav.tabs{display:flex;gap:2px;overflow-x:auto;flex:1;justify-content:flex-start}
+nav.tabs a{flex:none;text-decoration:none;padding:8px 14px;font-size:16px;border-bottom:3px solid transparent;min-height:44px;display:flex;align-items:center;gap:8px}
+nav.tabs a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px}
+nav.tabs a[aria-current=page]{border-color:var(--acc);font-weight:600}
+@media(max-width:820px){nav.tabs{order:3;flex-basis:100%;justify-content:flex-start}}
+</style>
+<style>
+.hsp{flex:1}.savest{white-space:nowrap}.menubtn svg{display:block}
+@media(max-width:700px){.menubtn span,.savest{display:none}}
+.sidenav{position:fixed;top:0;left:0;bottom:0;width:256px;background:var(--bg);border-right:1px solid var(--line);transform:translateX(-102%);transition:transform .2s ease;z-index:40;padding:14px 12px 18px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;box-sizing:border-box;visibility:hidden}
+body.navopen .sidenav{transform:none;visibility:visible;box-shadow:4px 0 24px rgba(0,0,0,.18)}
+.snhead{display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px;border-bottom:1px solid var(--line)}
+.sidelinks{display:grid;gap:2px}
+.sidelinks a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);padding:9px 10px;border-radius:8px;min-height:44px;font-size:16px;border-left:4px solid transparent}
+.sidelinks a:hover{background:var(--gsoft)}
+.sidelinks a[aria-current=page]{background:var(--gsoft);color:var(--green);font-weight:700;border-left-color:var(--green)}
+.abflow{display:grid;grid-template-columns:1fr 18px 1fr 18px 1fr 18px 1fr;gap:6px;align-items:stretch;margin:12px 0}
+.abst{display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);border-top:4px solid var(--green);border-radius:12px;padding:12px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:14px;line-height:1.4}
+.abst:hover,.abst:focus-visible{background:var(--gsoft)}.abst b{font-size:16px;color:var(--green)}
+.abn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--gbtn);color:#fff;font-weight:700;font-size:14px}
+.abst i{display:block;font-style:normal;font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);font-weight:700}
+.abin{padding-bottom:6px;border-bottom:1px dashed var(--line)}.absteps{font-size:12.5px;background:var(--gsoft);color:var(--green);border-radius:8px;padding:6px 8px;font-weight:600}
+.abar{align-self:center;justify-self:center;width:0;height:0;border-top:9px solid transparent;border-bottom:9px solid transparent;border-left:12px solid var(--green)}
+@media (max-width:860px){.abflow{grid-template-columns:1fr}.abar{border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--green);border-bottom:0;height:0}}
+.fdcard{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:start;border:1px solid var(--line);border-left:5px solid var(--green);border-radius:14px;padding:18px;background:linear-gradient(135deg,var(--gsoft),var(--bg) 60%);margin:10px 0 14px}
+.fdph{width:120px;height:120px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px var(--green),0 6px 18px rgba(0,0,0,.15);background:var(--gsoft)}
+.fdtx h4{margin:0;font-size:21px}.fdport{position:relative;display:block;width:100%;max-width:340px;aspect-ratio:4/5;padding:0;border:0;overflow:hidden;background:#dfe6e1;color:#fff;text-align:left;font:inherit;margin:10px 0 18px;box-shadow:0 10px 28px rgba(0,0,0,.16)}
+button.fdport{cursor:pointer}.fdport img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;transition:transform .4s}
+button.fdport:hover img,button.fdport:focus-visible img{transform:scale(1.04)}
+.fdport:after{content:"";position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(to top,rgba(10,20,14,.88),rgba(10,20,14,0))}
+.fdcap{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:block;color:#fff}.fdcap b{display:block;font-size:22px;line-height:1.2}.fdcap span{display:block;font-size:16px;margin-top:4px;color:#f2f2ee}
+.fdarr{position:absolute;top:14px;right:14px;z-index:1;width:42px;height:42px;display:grid;place-items:center;background:rgba(10,20,14,.82);color:#fff;border:1.5px solid #f1d600;transition:background .2s,color .2s}
+button.fdport:hover .fdarr,button.fdport:focus-visible .fdarr{background:#f1d600;color:#17231c}
+button.fdport:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.pfbox2{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:22px;align-items:start}.pfbox2 .fdport{margin:0;max-width:220px;box-shadow:none}.pfbox2 .fdcap b{font-size:18px}.pfbox2 .fdcap span{font-size:14px}
+.pftx h3{margin:0;font-size:22px}.pftx .pftags,.pftx .pflinks{justify-content:flex-start}
+@media(max-width:600px){.pfbox2{grid-template-columns:minmax(0,1fr)}.pfbox2 .fdport{max-width:none;aspect-ratio:4/3}.pfbox2 .fdport img{object-position:50% 15%}}
+@media (prefers-reduced-motion:reduce){.fdport img,.fdarr{transition:none}}
+.fdk{margin:0 0 2px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);font-weight:700}.fdtx .pforg{margin-bottom:10px}
+@media (max-width:640px){.fdcard{grid-template-columns:1fr;justify-items:center;text-align:center}.fdtx .pftags,.fdtx .pflinks{justify-content:center!important}.fdtx .pfbio{text-align:left}}
+.pfbox{text-align:center;max-width:460px;margin:0 auto}.pfph{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid var(--bg);box-shadow:0 0 0 3px var(--green),0 8px 24px rgba(0,0,0,.18);margin:6px auto 10px;display:block;background:var(--gsoft)}
+.pfbox h3{margin:0;font-size:22px}.pfrole{color:var(--green);font-weight:700;margin:4px 0 2px}.pforg{color:var(--mute);margin:0 0 12px;font-size:14px}
+.pfbio{text-align:left;line-height:1.6;margin:0 0 14px}.pftags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 14px}.pftags span{background:var(--gsoft);color:var(--green);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600}
+.pflinks{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.pfname{font:inherit;color:var(--green);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:700}
+.snbtn{display:flex;align-items:center;gap:10px;background:none;border:0;border-left:4px solid transparent;color:var(--ink);padding:9px 10px;border-radius:8px;min-height:44px;font:inherit;font-size:16px;cursor:pointer;text-align:left;width:100%}.snbtn:hover{background:var(--gsoft)}
+.fbf{display:grid;gap:10px;margin-top:10px}.fbf label{display:grid;gap:4px;font-weight:600}.fbf input,.fbf select,.fbf textarea{font:inherit;padding:8px;width:100%;box-sizing:border-box}.fbf .chk{display:flex;gap:8px;align-items:center;font-weight:400}.fbf .chk input{width:auto}.fberr{color:var(--bad);font-weight:600}
+.sidelinks .nico{width:22px;height:22px;flex:none;display:block}
+.sidelinks a b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px solid currentColor;font-size:11px;margin-right:4px}
+.ngrp{border-bottom:1px solid var(--line)}.ngrp:last-child{border-bottom:0}
+.ngrp>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;min-height:44px;padding:6px 10px;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-radius:8px}
+.ngrp>summary::-webkit-details-marker{display:none}.ngrp>summary:hover{background:var(--gsoft);color:var(--ink)}.ngrp>summary:focus-visible{outline:3px solid var(--acc);outline-offset:-2px}
+.ngrp.cur>summary{color:var(--green)}.ngrp .nchev{transition:transform .2s}.ngrp[open] .nchev{transform:rotate(180deg)}.ngi{padding:0 0 8px}
+.tnav{background:var(--soft);border-top:1px solid var(--line)}.tnw{display:flex;align-items:stretch;padding-block:0!important}
+.tni{display:flex;align-items:center;gap:8px;min-height:52px;padding:0 22px;font:inherit;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-decoration:none;background:none;border:0;border-right:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.tnw>.tni:first-child{border-left:1px solid var(--line)}.tng{position:relative;display:flex}.tng .tni{width:100%}
+.tni:hover,.tng.open>.tni,.tni[aria-current=page],.tng.cur>.tni{color:var(--green)}.tni[aria-current=page],.tng.cur>.tni{box-shadow:inset 0 -3px 0 var(--green)}
+.tni:focus-visible,.tnl:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.tcar{transition:transform .2s}.tng.open .tcar{transform:rotate(180deg)}
+.tnp{display:none;position:absolute;top:100%;left:0;min-width:230px;background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--green);box-shadow:0 12px 28px rgba(0,0,0,.14);padding:6px 0;z-index:30}
+.tng.open .tnp{display:block}@media(hover:hover){.tng:hover .tnp{display:block}.tng:hover .tcar{transform:rotate(180deg)}}
+.tnl{display:block;width:100%;text-align:left;padding:11px 18px;font:inherit;font-size:16px;color:var(--ink);text-decoration:none;background:none;border:0;cursor:pointer;border-left:3px solid transparent}
+.tnl:hover{background:var(--gsoft);color:var(--green)}.tnl[aria-current=page]{border-left-color:var(--green);color:var(--green);font-weight:700;background:var(--gsoft)}
+@media(min-width:900px){#menubtn{display:none}.sidenav,.navback{display:none!important}body.navpin{padding-left:0}}
+@media(max-width:899.98px){.tnav{display:none}}
+@media (prefers-reduced-motion:reduce){.ngrp .nchev,.tcar{transition:none}}
+.sidelinks .nsep{border-top:1px solid var(--line);margin:6px 4px}
+.snfoot{margin-top:auto}.snfoot kbd,.kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 5px;font:12px ui-monospace,Menlo,monospace;background:var(--soft)}
+.navback{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:35}
+@media(min-width:1180px){body.navpin .sidenav{transform:none;visibility:visible;box-shadow:none;z-index:4}body.navpin #menuclose{display:none}body.navpin{padding-left:256px}}
+.totop{position:fixed;right:16px;bottom:16px;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.abhero{background:linear-gradient(120deg,#0e3f27 0%,#176b42 70%,#2c7d4f 100%);color:#fff;padding:clamp(28px,5vw,56px) clamp(20px,4vw,48px);margin:0 0 28px;position:relative;overflow:hidden}.abhero:after{content:"";position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:rgba(241,214,0,.18)}.abhero>*{position:relative;max-width:62ch}.abhero .abk{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#f1d600;margin:0 0 8px}.abhero h2{font-size:clamp(28px,4vw,46px);line-height:1.1;margin:0 0 14px;color:#fff}.abhero p{font-size:clamp(16px,1.6vw,19px);color:#e6efe9;margin:0 0 20px}.abhero .abhb{background:#f1d600;color:#17231c;border-color:#f1d600}.abhero .abhb2{background:transparent;color:#fff;border-color:#fff}
+.abw{max-width:78ch}.abw h3{margin-top:1.6em}.ph{border:1.5px dashed var(--line);background:var(--soft);padding:8px 12px;color:var(--mute);font-style:italic}
+</style>
+<header class="top"><div class="wrap bar">
+<button class="btn sm menubtn" id="menubtn" data-act="menu" aria-controls="sidenav" aria-expanded="false" title="Open or close the menu ( [ )"><svg viewBox="0 0 24 24" aria-hidden="true" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span>Menu</span></button>
+<a class="brand" href="#start" aria-label="CLIMB, overview" title="CLIMB: Climate Investment Modelling and Bankability"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 38C6 18 19 6 40 6c0 21-12 32-34 32z" fill="#176b42"/><path d="M6 38L28 16" stroke="#f1d600" stroke-width="3"/></svg><b class="bword">CLIMB</b></a><span id="cityline" hidden></span>
+<span class="hsp"></span><span class="note savest" id="savest" aria-live="polite"></span><button class="btn sm" data-act="undo" id="undobtn" aria-label="Undo" hidden title="Undo your last change to the city or a project (Ctrl+Z)">&#8630; Undo</button>
+<button class="btn sm pri" data-act="tour" id="demobtn" title="A guided demo of the whole tool">&#9654; Demo</button><button class="btn sm" data-act="savedlg" id="savebtn" title="Save your entries and keep a backup">Save</button><button class="btn sm" data-act="expdlg" id="expbtn" title="Download a PDF report or an Excel file">Export</button>
+</div><nav class="tnav" id="tnav" aria-label="Main menu"><div class="wrap tnw" id="tnavw"></div></nav></header>
+<aside class="sidenav" id="sidenav" aria-label="Main menu"><div class="snhead"><b>Menu</b><button class="btn sm" data-act="menuclose" id="menuclose" aria-label="Close the menu">&#10005;</button></div><nav class="sidelinks" id="tabs" aria-label="Main menu"></nav><p class="note snfoot">Press <kbd>[</kbd> to open or close this menu, and <kbd>?</kbd> for all keyboard shortcuts.</p></aside>
+<div class="navback" id="navback" data-act="menuclose" hidden></div>
+<button class="btn sm totop" id="totop" data-act="totop" hidden aria-label="Back to the top of the page">&#8593; Top</button>
+
+<style>
+main{padding-block:26px 60px}.view{display:none}.view.on{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 16px;border:1.5px solid var(--ink);background:var(--bg);cursor:pointer;font-weight:600;text-decoration:none}
+.btn.pri{background:var(--ink);color:var(--bg)}.btn.sm{min-height:38px;padding:0 12px;font-size:14px;font-weight:500}.btn.on{background:var(--acc);color:#17231c;border-color:#17231c}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,.i:focus-visible,.pcard:focus-visible{outline:3px solid var(--acc);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,select{font-size:16px;min-height:42px;padding:6px 10px;border:1px solid var(--line);background:var(--bg);border-radius:0;width:100%}
+input[type=number]{text-align:right;font-variant-numeric:tabular-nums}input[type=checkbox],input[type=radio]{width:18px;height:18px;min-height:0;padding:0;margin:0;flex:none;accent-color:#17231c;cursor:pointer}
+.bnp{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:15px}.bnp .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bnp .c{font-variant-numeric:tabular-nums;color:var(--mute);font-size:14px;white-space:nowrap}.bnpl{border:0;padding:0;margin:8px 0 4px;min-width:0}.bnpl legend{padding:0;margin-bottom:2px}.bnph{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:10px;font-size:13px;color:var(--mute);padding:4px 0;border-bottom:1px solid var(--line)}input[type=range]{padding:0;border:0;min-height:32px;accent-color:#17231c}
+.cc{font-size:.78em;color:var(--mute);font-weight:400}button.linkbtn{background:none;border:0;padding:0;min-height:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}ol.terms{padding-left:1.2em;line-height:1.5}ol.terms li{margin:6px 0}.askbtn{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--ink);color:var(--bg);border:0;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}.askp{position:fixed;right:18px;bottom:18px;z-index:21;width:min(400px,calc(100vw - 36px));max-height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--bg);border:2px solid var(--ink);padding:12px;box-shadow:0 8px 28px rgba(0,0,0,.25)}.askp[hidden],.askbtn[hidden]{display:none}.askmsgs{flex:1;overflow:auto;display:grid;gap:8px;align-content:start;min-height:120px}.askm{white-space:pre-wrap;padding:8px 10px;line-height:1.45;max-width:92%}.askm.u{background:var(--ink);color:var(--bg);justify-self:end}.askm.a{background:var(--soft)}.tag.fh{background:#dcefe1;color:#176b42}.tag.fp{background:#fbf0c6;color:#6b5400}.tag.fm{background:#f6dcda;color:#b3261e}table.fpa td{vertical-align:top}tr.sechd th{text-align:left;background:var(--soft);font-size:.85em;letter-spacing:.02em;padding-top:10px}input.inh{color:var(--mute);font-style:italic}
+label.f{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 80px;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line)}
+label.f>span:first-child{font-size:15px}label.f small{display:block;color:var(--mute);font-size:13px;line-height:1.3}.u{font-size:13px;color:var(--mute)}
+@media(max-width:560px){label.f{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}label.f .u{display:none}}
+.i{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 12px/1 Georgia,serif;font-style:italic;cursor:pointer;vertical-align:1px;margin-left:5px;border:0;padding:0;flex:none}
+.tip{position:absolute;z-index:40;max-width:360px;background:var(--ink);color:var(--bg);padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:0 6px 24px #0004;display:none}
+.tip b{display:block;margin-bottom:4px;font-size:15px}.tip code{display:block;margin-top:8px;padding:6px 8px;background:#ffffff1f;font:13px/1.4 ui-monospace,Menlo,monospace;white-space:normal}.tip em{display:block;margin-top:8px;font-style:normal;opacity:.85;font-size:13px}.tip.on{display:block}
+table{border-collapse:collapse;width:100%}th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:13px;font-weight:600;color:var(--mute)}td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.plane{background:var(--plane);padding:clamp(16px,2.4vw,26px)}
+.card{border:1px solid var(--line);padding:16px;background:var(--bg)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.split{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:start}.sticky{position:sticky;top:88px}
+@media(max-width:960px){.split{grid-template-columns:minmax(0,1fr)}.sticky{position:static}}
+details{border-top:1px solid var(--line)}details>summary{cursor:pointer;font-weight:600;min-height:46px;display:flex;align-items:center;gap:8px;list-style:none}
+details>summary::before{content:'+';display:inline-grid;place-items:center;width:22px;height:22px;border:1.5px solid currentColor;font-weight:700}details[open]>summary::before{content:'–'}
+.verdict{padding:16px 18px;font-weight:600;font-size:clamp(18px,2vw,22px);line-height:1.25;border-left:10px solid var(--acc);background:var(--soft)}
+.verdict.g{border-color:var(--good)}.verdict.b{border-color:var(--bad)}.verdict small{display:block;font-weight:400;font-size:14px;color:var(--mute);margin-top:4px}
+.kv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);margin-top:12px}
+.kv div{border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px}.kv span{font-size:13px;color:var(--mute);display:flex;align-items:center}.kv b{display:block;font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 0;border-top:2px solid var(--ink)}
+.step>.num{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:18px}
+.step h3{margin:6px 0 4px}.step .sum{font-weight:600;margin-top:6px}
+.hbar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr) 92px;gap:10px;align-items:center;padding:6px 4px;font-size:14px;cursor:pointer}
+.hbar:hover,.hbar.sel{background:var(--soft)}.hbar .t{height:18px;position:relative}.hbar .t i{position:absolute;top:0;bottom:0}.neg{background:var(--bad)}.pos{background:var(--good)}.zero{background:var(--line)}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border:1px solid var(--line);white-space:nowrap}.tag.good{color:var(--good);border-color:var(--good)}.tag.bad{color:var(--bad);border-color:var(--bad)}
+.dlg{position:fixed;inset:0;background:#0009;display:none;align-items:flex-start;justify-content:center;z-index:30;padding:5vh 16px;overflow:auto}
+.dlg.on{display:flex}.dlg>div{background:var(--bg);max-width:640px;width:100%;padding:22px;border:1px solid var(--line)}
+.toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;z-index:50;display:none;max-width:90vw}
+#cfchart text{fill:var(--mute);font-size:12px}
+.snav{display:flex;gap:6px;overflow-x:auto;padding:8px 0 12px;position:sticky;top:64px;background:var(--bg);z-index:3;border-bottom:1px solid var(--line);margin-bottom:6px}
+.snav button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);padding:6px 10px;min-height:40px;cursor:pointer;font-size:14px}
+.snav b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1.5px solid currentColor;font-size:12px}.snav .ok b{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+@media(max-width:820px){.snav{position:static}}
+.scount{flex:none;align-self:center;margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}.sprog{height:4px;background:var(--line);margin:-6px 0 10px;border-radius:2px;overflow:hidden}.sprog i{display:block;height:100%;background:var(--good);transition:width .3s}
+.snav .res{font-weight:600;border-left:6px solid var(--acc)}.snav .res.g{border-left-color:var(--good)}.snav .res.b{border-left-color:var(--bad)}
+#mbar{position:fixed;left:0;right:0;bottom:0;background:var(--ink);color:var(--bg);padding:10px 16px;display:none;z-index:6;gap:10px;align-items:center;justify-content:space-between}
+#pres{top:136px}@media(max-width:960px){body.inproj #mbar{display:flex}body.inproj main{padding-bottom:90px}.tour{bottom:70px}}
+.tour{background:var(--acc);color:#17231c;padding:14px 16px;position:fixed;left:50%;transform:translateX(-50%);bottom:16px;width:min(760px,calc(100vw - 24px));z-index:25;box-shadow:0 8px 30px #0005;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}.tour .btn{border-color:#17231c;background:#fff;color:#17231c}
+.hl{outline:4px solid var(--acc);outline-offset:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.fbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px;padding:12px;background:var(--soft);border:1px solid var(--line)}.fgrp{display:flex;flex-direction:column;gap:4px;min-width:0}.fgrp>span{font-size:13px;font-weight:600;color:var(--mute);display:flex;align-items:center;gap:4px;min-height:22px}.fgrp select{width:100%;min-height:42px}@media(max-width:640px){.fbar{grid-template-columns:minmax(0,1fr)}}
+.selfull{font-size:13px;line-height:1.3;color:var(--ink);margin-top:4px;overflow-wrap:anywhere}label.f>.selfull{grid-column:2/-1;margin-top:-4px}td select{min-width:9em}.fin6 td:first-child{min-width:8em}
+<style>
+main.wrap{padding-bottom:120px}footer.sitefoot{padding-bottom:110px}.askbtn{font-size:0!important;width:48px;height:48px;padding:0!important;border-radius:50%!important;right:14px!important;bottom:14px!important;display:grid;place-items:center;opacity:.92}.askbtn::before{content:"?";font-size:22px;font-weight:700}.askbtn:hover,.askbtn:focus-visible{opacity:1}.totop{bottom:72px!important;right:14px!important}
+.ucsrc{display:block;margin-top:6px;max-width:320px;font-size:13px;min-height:32px;padding:4px 8px}
+.pager{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:14px 0}.pager .note{margin-right:8px}
+.stile{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:10px 0 8px}
+.stile>div{--c:#176b42;border-top:7px solid var(--c);border-radius:14px;padding:18px 18px 16px;background:color-mix(in srgb,var(--c) 9%,var(--bg));border-left:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-right:1px solid color-mix(in srgb,var(--c) 25%,transparent);border-bottom:1px solid color-mix(in srgb,var(--c) 25%,transparent)}
+.stile b{display:block;white-space:nowrap;font-size:clamp(26px,3vw,40px);line-height:1.05;color:var(--c);font-weight:800;letter-spacing:-.01em}.stile span{display:block;font-weight:600;margin-top:6px}.stile small{display:block;color:var(--mute);margin-top:2px}
+.stile>div:nth-child(6n+2),#v-home .kpi:nth-child(5n+2){--c:#1d5f8a}.stile>div:nth-child(6n+3),#v-home .kpi:nth-child(5n+3){--c:#a8780a}.stile>div:nth-child(6n+4),#v-home .kpi:nth-child(5n+4){--c:#b3261e}.stile>div:nth-child(6n+5),#v-home .kpi:nth-child(5n+5){--c:#0e7c7b}.stile>div:nth-child(6n+6){--c:#6a3d9a}
+#cstats{gap:16px}
+#cstats>div{background:var(--c);border:0;border-top:6px solid #f1d600;border-radius:4px;padding:26px 16px 24px;text-align:center;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:190px}
+#cstats b{color:#fff;font-family:"Space Grotesk","Hanken Grotesk",system-ui,sans-serif;font-weight:400;font-size:clamp(40px,4.4vw,58px);line-height:1;letter-spacing:-.01em;white-space:nowrap}
+#cstats span{color:#fff;font-weight:500;font-size:15px;line-height:1.35;margin-top:14px;max-width:16ch}
+#cstats svg{width:38px;height:38px;margin:0 0 12px;flex:none}
+#cstats.pre>div{opacity:0;transform:translateY(18px) scale(.9)}
+#cstats.go>div{animation:gpop .65s cubic-bezier(.2,.9,.3,1.35) both}
+#cstats.go>div:nth-child(2){animation-delay:.09s}#cstats.go>div:nth-child(3){animation-delay:.18s}#cstats.go>div:nth-child(4){animation-delay:.27s}#cstats.go>div:nth-child(5){animation-delay:.36s}#cstats.go>div:nth-child(6){animation-delay:.45s}
+#cstats.go b{animation:gnum .7s ease-out both}
+@keyframes gpop{0%{opacity:0;transform:translateY(18px) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes gnum{0%{transform:scale(.7)}60%{transform:scale(1.08)}100%{transform:none}}
+@media (prefers-reduced-motion: reduce){#cstats.pre>div{opacity:1;transform:none}#cstats.go>div,#cstats.go b{animation:none}}
+#cstats>div:nth-child(6n+1){--c:#176b42}#cstats>div:nth-child(6n+2){--c:#1d5f8a}#cstats>div:nth-child(6n+3){--c:#6a3d9a}#cstats>div:nth-child(6n+4){--c:#0e7c7b}#cstats>div:nth-child(6n+5){--c:#8a5a0a}#cstats>div:nth-child(6n+6){--c:#b3261e}
+#v-home .kpi{--c:#176b42;border-top:7px solid var(--c)!important;background:color-mix(in srgb,var(--c) 9%,var(--bg))!important}#v-home .kpi b{color:var(--c)!important;font-size:clamp(26px,3vw,38px)}
+.stk{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:6px 0}.stk>i{display:block;height:100%}
+.cfb{display:flex;align-items:flex-end;gap:2px;height:120px;border-bottom:1px solid var(--line);margin:8px 0}.cfb>i{flex:1;display:block;min-width:3px}
+</style>
+<main class="wrap">
+<section class="view" id="v-start">
+<style>
+.cov{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:min(78vh,720px);padding-block:10px 30px}
+@media(max-width:900px){.cov{grid-template-columns:minmax(0,1fr);min-height:0}}
+.cov h1{margin:0 0 12px;font-weight:700}.cov h1 .cname{display:block;font-size:clamp(64px,9vw,120px);line-height:.95;letter-spacing:.04em}.cov h1 .cfull{display:block;font-size:clamp(22px,2.6vw,32px);line-height:1.15;margin-top:10px;font-weight:600}.ctag{font-size:clamp(17px,1.7vw,20px);margin:0 0 22px;padding-left:12px;border-left:6px solid var(--acc)}
+.cov p.lead b{display:block;color:var(--ink);font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.3;margin-bottom:8px}
+.sec{margin:64px 0 22px}
+.cov p.lead{font-size:clamp(17px,1.6vw,19px);max-width:56ch;color:var(--mute);margin:0 0 24px}
+.cov svg{width:100%;height:auto;display:block}
+.qnum{display:block;font-size:13px;font-weight:700;letter-spacing:.08em;color:var(--good);text-transform:uppercase;margin:4px 0 2px}
+.qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.qs>div{background:var(--soft);padding:24px 22px}.qs svg{width:48px;height:48px;display:block;margin-bottom:16px}.qs b{display:block;font-size:20px;line-height:1.2;margin-bottom:8px}.qs p{margin:0;color:var(--mute);font-size:15px}
+.howwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:64px}
+@media(max-width:900px){.howwrap{grid-template-columns:minmax(0,1fr)}}
+.howwrap .sec{margin-top:0}
+
+.how{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+#covsvg [data-s]{transition:opacity .4s}#covsvg .dim{opacity:.15}
+#covsvg [data-n]{cursor:pointer}#covsvg [data-n]:hover,#covsvg [data-n]:focus,#covsvg [data-n].sel{filter:drop-shadow(0 0 5px #f1d600) drop-shadow(0 0 2px #f1d600);outline:none;opacity:1}
+.covtap #covsvg [data-n]{animation:covglow 3.2s ease-in-out infinite}.covtap #covsvg [data-n]:nth-of-type(3n){animation-delay:1.1s}.covtap #covsvg [data-n]:nth-of-type(3n+1){animation-delay:2.1s}@keyframes covglow{0%,60%,100%{filter:none}80%{filter:drop-shadow(0 0 4px #f1d600) drop-shadow(0 0 2px #f1d600)}}
+#covping{display:none}.covtap #covping{display:inline}#covping .ring{transform-box:fill-box;transform-origin:center;animation:covring 1.6s ease-out infinite}#covping .r2{animation-delay:.8s}@keyframes covring{0%{transform:scale(.7);opacity:1}100%{transform:scale(1.5);opacity:0}}#covping .tapme{animation:covbob 1.2s ease-in-out infinite}@keyframes covbob{0%,100%{transform:translateY(0)}50%{transform:translateY(5px)}}
+.covtap .covcard{background:#fbf6cc;border-color:#17231c}.covtap .covcard .hint{color:#17231c}.tapico{display:inline;font-size:20px}
+@media (prefers-reduced-motion:reduce){.covtap #covsvg [data-n],#covping .ring,#covping .tapme{animation:none}}
+.covcard{border:2px solid var(--ink);padding:14px 16px;margin-top:12px;min-height:96px;background:var(--bg)}.covcard b{font-size:18px;display:block;margin-bottom:4px}.covcard p{margin:4px 0 10px;color:var(--mute)}.covcard .hint{color:var(--mute);margin:0}
+.qc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;border:2px solid var(--ink);padding:20px 22px;margin-top:8px}@media(max-width:820px){.qc{grid-template-columns:minmax(0,1fr)}}
+.qc label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin:0 0 12px;font-size:15px}.qc label input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--ink)}.qc label output{font-weight:600;font-variant-numeric:tabular-nums}
+.qcout{background:var(--soft);padding:16px 18px;display:grid;gap:10px;align-content:start}.qcout .v{font-size:22px;font-weight:700;line-height:1.2}.qcout dl{display:grid;grid-template-columns:auto auto;gap:6px 16px;margin:0}.qcout dt{color:var(--mute)}.qcout dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.reslist{display:grid;gap:1px;background:var(--line);border:1px solid var(--line)}.resit{background:var(--bg);padding:12px 14px;display:flex;gap:12px;justify-content:space-between;align-items:start}.resit a{color:var(--ink)}
+.how a{color:inherit;text-decoration:none;display:block}.how a:hover h3,.how a:focus h3{text-decoration:underline}.how a:hover span{background:var(--ink);color:var(--bg)}
+.how div{border-top:2px solid var(--ink);padding-top:12px}.how span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#17231c;font-weight:700;margin-bottom:8px}
+</style>
+<div class="cov">
+<div>
+<h1><span class="cname">CLIMB</span><span class="cfull">Climate Investment Modelling and Bankability</span></h1>
+<p class="ctag">Transform climate project ideas into financially viable and investment-ready projects.</p>
+<p class="lead">CLIMB helps cities assess whether a climate project can pay for itself, estimate grant and financing needs, test whether loans can be repaid, compare financing structures and build a pipeline of climate investments. Describe a project in six simple steps to see the results.</p>
+<div class="row cacts"><a class="btn pri" href="#city">Start a New Assessment →</a><button class="btn" data-act="tour">Explore the Demo</button><a class="btn" href="#guide">View the Guidebook</a></div>
+
+
+</div>
+<div><svg id="covsvg" viewBox="0 0 600 470" role="img" aria-label="A climate-ready city: solar roofs, wind turbines, a green roof, a cool roof, an electric bus and charging point, a cycle lane, LED streetlights, street shade trees, rain gardens, recycling bins, birds, a river with planted banks, a flood wall, a retention pond and a flood gauge station">
+<defs><pattern id="hw" width="16" height="22" patternUnits="userSpaceOnUse"><rect x="4" y="6" width="8" height="10" fill="var(--bg)" opacity=".55"/></pattern></defs>
+<rect width="600" height="470" fill="var(--plane)"/>
+<circle cx="470" cy="96" r="48" fill="#f1d600"/>
+<g data-s="energy" data-n="wind power"><path d="M516 400l4-200 4 200z" fill="var(--ink)"/><g transform="translate(520 200)" fill="var(--ink)"><path d="M-3 0 0-70 3 0z" transform="rotate(15)"/><path d="M-3 0 0-70 3 0z" transform="rotate(135)"/><path d="M-3 0 0-70 3 0z" transform="rotate(255)"/><circle r="6"/></g></g>
+<g data-s="energy" data-n="wind power"><path d="M573 400l2.5-130 2.5 130z" fill="var(--ink)" opacity=".7"/><g transform="translate(575.5 270)" fill="var(--ink)" opacity=".7"><path d="M-2 0 0-42 2 0z" transform="rotate(30)"/><path d="M-2 0 0-42 2 0z" transform="rotate(150)"/><path d="M-2 0 0-42 2 0z" transform="rotate(270)"/><circle r="4"/></g></g>
+<g data-s="green|tree|park|nature|biodivers|forest|air" data-n="birds and nature"><path d="M286 78q8-8 16 0q8-8 16 0M330 104q6-6 12 0q6-6 12 0M250 112q5-5 10 0q5-5 10 0" stroke="var(--ink)" stroke-width="2.5" fill="none" stroke-linecap="round"/></g>
+<g fill="var(--ink)"><rect x="30" y="200" width="96" height="200"/><rect x="136" y="128" width="82" height="272"/><rect x="228" y="236" width="112" height="164"/><rect x="350" y="176" width="72" height="224"/><rect x="432" y="280" width="66" height="120" opacity=".75"/></g>
+<g fill="url(#hw)"><rect x="34" y="212" width="88" height="180"/><rect x="140" y="140" width="76" height="250"/><rect x="232" y="248" width="104" height="140"/><rect x="354" y="188" width="66" height="200"/><rect x="436" y="292" width="60" height="96"/></g>
+<path data-s="energy" data-n="solar power" d="M38 200l10-16h30l-10 16zM80 200l10-16h30l-10 16zM236 236l10-16h30l-10 16zM280 236l10-16h30l-10 16zM144 128l10-16h28l-10 16zM436 280l8-12h24l-8 12zM466 280l8-12h24l-8 12z" fill="#4f7cac"/>
+<g data-s="building" data-n="green buildings"><rect x="350" y="168" width="72" height="8" fill="#176b42"/><g fill="#176b42"><circle cx="362" cy="166" r="7"/><circle cx="386" cy="164" r="9"/><circle cx="410" cy="166" r="7"/></g></g>
+<rect x="0" y="400" width="600" height="34" fill="var(--line)"/><path d="M0 417h600" stroke="var(--bg)" stroke-width="2" stroke-dasharray="18 14"/>
+<g data-s="flood|water|drain|coast|sanit" data-n="flooding and water"><rect x="0" y="434" width="600" height="36" fill="#7fb0d6"/><path d="M20 452q15-8 30 0t30 0M150 448q15-8 30 0t30 0M330 454q15-8 30 0t30 0M480 448q15-8 30 0t30 0" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/></g>
+<g data-s="green|tree|park|nature|biodivers|forest|agri|air" data-n="trees and green areas"><g fill="var(--ink)"><rect x="18" y="380" width="4" height="20"/><rect x="128" y="380" width="4" height="20"/><rect x="428" y="380" width="4" height="20"/><rect x="566" y="380" width="4" height="20"/></g>
+<g fill="#176b42"><circle cx="20" cy="370" r="18"/><circle cx="130" cy="366" r="20"/><circle cx="430" cy="368" r="18"/><circle cx="568" cy="370" r="18"/></g></g>
+<g data-s="light|street|energy" data-n="LED streetlights"><g fill="var(--ink)"><rect x="231" y="340" width="3" height="60"/><path d="M231 340h12v3h-12z"/></g><circle cx="243" cy="346" r="4" fill="#f1d600"/></g>
+<g data-s="transport|mobility|electric|charg" data-n="EV charging"><rect x="203" y="372" width="16" height="28" rx="2" fill="#176b42"/><rect x="206" y="376" width="10" height="7" fill="#fff" opacity=".85"/><path d="M212 386l-4 6h3l-2 5 5-7h-3l2-4z" fill="#f1d600"/><path d="M219 384q8 0 8 10v6" stroke="var(--ink)" stroke-width="2" fill="none"/></g>
+<g data-s="transport|mobility|cycl|walk" data-n="cycle lane"><g stroke="var(--bg)" stroke-width="2.5" fill="none"><circle cx="66" cy="426" r="6"/><circle cx="92" cy="426" r="6"/><path d="M66 426l9-11h11l6 11M75 415l-3-5M86 415l1-4h4"/></g></g>
+<g data-s="waste|recycl|circular|sanit" data-n="recycling"><g transform="translate(456 380)"><rect width="12" height="20" fill="#176b42"/><rect x="15" width="12" height="20" fill="#4f7cac"/><rect x="30" width="12" height="20" fill="#f1d600"/><g fill="none" stroke="#fff" stroke-width="1.6"><path d="M3 12l3-5 3 5z"/><path d="M18 12l3-5 3 5z"/></g><path d="M33 12l3-5 3 5z" fill="none" stroke="#17231c" stroke-width="1.6"/></g></g>
+<g data-s="flood|water|drain|coast|green|nature" data-n="planted river banks"><path d="M110 470v-9M115 470v-13M120 470v-8M270 470v-10M275 470v-13M280 470v-8M420 470v-9M425 470v-12M430 470v-7M560 470v-9M565 470v-12" stroke="#176b42" stroke-width="2.5" stroke-linecap="round"/></g>
+<g data-s="heat|cool|building" data-n="cool roofs"><rect x="226" y="231" width="116" height="5" fill="#fbfaf5" stroke="var(--ink)" stroke-width=".8"/><path d="M300 214l4-7M312 214l4-7M324 214l4-7" stroke="#e8b400" stroke-width="2" stroke-linecap="round"/></g>
+<g data-s="heat|tree|green|street|shade" data-n="street shade trees"><g fill="var(--ink)"><rect x="160" y="384" width="3" height="16"/><rect x="186" y="384" width="3" height="16"/></g><g fill="#278653"><circle cx="161.5" cy="378" r="11"/><circle cx="187.5" cy="377" r="12"/></g></g>
+<g data-s="flood|drain|water|green|nature" data-n="rain gardens and bioswales"><path d="M136 400h66v5q-33 6-66 0z" fill="#278653"/><path d="M142 400v-5M147 400v-7M152 400v-4M172 400v-6M177 400v-4M194 400v-6" stroke="#176b42" stroke-width="2" stroke-linecap="round"/></g>
+<g data-s="flood|drain|water|retention" data-n="retention pond"><ellipse cx="58" cy="451" rx="38" ry="10" fill="#4f86b8" stroke="#176b42" stroke-width="3"/><path d="M36 451q8-4 16 0t16 0" stroke="#fff" stroke-width="1.5" fill="none" opacity=".8"/></g>
+<g data-s="flood|coast|water|river" data-n="flood wall or dike"><path d="M408 441l10-9h182v9z" fill="#8a887f"/><path d="M418 432h182" stroke="var(--ink)" stroke-width="1.2"/><path d="M430 436h14M460 436h14M490 436h14M520 436h14M550 436h14M580 436h14" stroke="#cfccc2" stroke-width="1.5"/></g>
+<g data-s="flood|early warning|water|disaster|drain" data-n="flood gauge station"><rect x="352" y="440" width="3" height="30" fill="var(--ink)"/><path d="M355 448h4M355 454h4M355 460h4M355 466h4" stroke="var(--ink)" stroke-width="1.2"/><rect x="345" y="428" width="17" height="12" rx="1.5" fill="#f1d600" stroke="var(--ink)" stroke-width="1"/><path d="M353.5 428v-12" stroke="var(--ink)" stroke-width="1.4"/><circle cx="353.5" cy="415" r="2.2" fill="var(--ink)"/><path d="M347 410q6.5-6 13 0M344 406q9.5-9 19 0" stroke="var(--ink)" stroke-width="1.2" fill="none"/></g>
+<g data-s="transport|mobility" data-n="electric buses" transform="translate(250 368)"><rect width="150" height="40" rx="6" fill="#176b42"/><g fill="#fff" opacity=".85"><rect x="10" y="7" width="22" height="14"/><rect x="38" y="7" width="22" height="14"/><rect x="94" y="7" width="22" height="14"/><rect x="122" y="7" width="20" height="14"/></g><path d="M80 6l-8 12h6l-4 10 10-13h-6l4-9z" fill="#f1d600"/><circle cx="30" cy="40" r="8" fill="#17231c"/><circle cx="120" cy="40" r="8" fill="#17231c"/></g>
+<g id="covping" aria-hidden="true" pointer-events="none"><circle class="ring" cx="325" cy="388" r="30" fill="none" stroke="#17231c" stroke-width="7"/><circle class="ring" cx="325" cy="388" r="30" fill="none" stroke="#f1d600" stroke-width="4"/><circle class="ring r2" cx="520" cy="200" r="18" fill="none" stroke="#17231c" stroke-width="7"/><circle class="ring r2" cx="520" cy="200" r="18" fill="none" stroke="#f1d600" stroke-width="4"/><g class="tapme"><rect x="310" y="296" width="90" height="28" rx="14" fill="#17231c" stroke="#f1d600" stroke-width="2"/><text x="355" y="315" text-anchor="middle" font-size="15" font-weight="700" fill="#f1d600" font-family="inherit">Tap me</text><path d="M350 326l-12 26" stroke="#17231c" stroke-width="3" stroke-linecap="round"/><path d="M331 345l6 9 6-8" stroke="#17231c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+</svg><div id="covcard" class="covcard" aria-live="polite"><p class="hint"><b class="tapico" aria-hidden="true">&#9757;</b> <b style="display:inline;font-size:inherit">Tap any picture above</b>, such as the bus, the wind turbine or the flood wall, to see what kind of project it is and how cities pay for it.</p></div></div>
+</div>
+<h2 class="sec">CLIMB at a glance</h2>
+<div class="stile" id="cstats"></div>
+<h2 class="sec">What the tool assesses for each project</h2>
+<div class="qs">
+<div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="19" fill="#f1d600"/><path d="M22 11v22M27 16h-7a3 3 0 000 6h4a3 3 0 010 6h-8" stroke="#17231c" stroke-width="2.5" fill="none"/></svg><span class="qnum">01 · Screen</span><b>Is it financially viable?</b><p>Does it pay for itself? Net present value, internal rate of return and payback, worked out from cost, income and running cost.</p></div>
+<div><svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="18" width="32" height="22" fill="#176b42"/><rect x="3" y="11" width="38" height="8" fill="var(--ink)"/><path d="M22 11v29" stroke="#f1d600" stroke-width="4"/></svg><span class="qnum">02 · Size the gap</span><b>What viability gap funding is needed?</b><p>How much grant is required? The smallest grant or concessional support that lets the project break even.</p></div>
+<div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M3 16L22 5l19 11z" fill="var(--ink)"/><g fill="var(--ink)"><rect x="8" y="19" width="5" height="14"/><rect x="19.5" y="19" width="5" height="14"/><rect x="31" y="19" width="5" height="14"/><rect x="3" y="35" width="38" height="5"/></g></svg><span class="qnum">03 · Structure</span><b>Is it bankable?</b><p>Can a loan, bond or lease be repaid? Debt service coverage, debt capacity and affordability for three funding options side by side.</p></div>
+<div><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 38C6 18 19 6 40 6c0 21-12 32-34 32z" fill="#176b42"/><path d="M6 38L28 16" stroke="#f1d600" stroke-width="3"/></svg><span class="qnum">04 · Decide</span><b>Is it economically justified?</b><p>Is it worth it for society? Economic returns with the value of CO₂ avoided and climate losses prevented, and who pays and who benefits.</p></div>
+</div>
+<div class="howwrap">
+<div><h2 class="sec">How it works</h2>
+<div class="how">
+<div><a href="#city"><span>1</span><h3 style="margin:.2em 0">Describe your city →</h3><p class="mute" style="margin:0">Pick the country: the grid emission factor and currency follow. Four fields are enough to start. Add the city's emissions inventory and climate data if you have them.</p></a></div>
+<div><a href="#projects"><span>2</span><h3 style="margin:.2em 0">Add projects in six steps →</h3><p class="mute" style="margin:0">Pick an action from the library, give the size, and the unit cost fills in. Add income, running cost and funding.</p></a></div>
+<div><a href="#home"><span>3</span><h3 style="margin:.2em 0">Compare, plan and export →</h3><p class="mute" style="margin:0">The dashboard ranks projects and groups them into short, medium and long term. Test a bigger grant or a cheaper loan, then export a concept note.</p></a></div>
+</div></div>
+<svg viewBox="0 0 560 480" role="img" aria-label="How the tool works: city profile, projects, funding mix, decision">
+<rect x="0" y="0" width="560" height="480" fill="var(--plane)"/>
+<g font-family="Hanken Grotesk, sans-serif">
+<rect x="34" y="34" width="232" height="128" fill="var(--bg)"/><text x="52" y="66" font-size="13" fill="var(--mute)">1 · City</text><text x="52" y="94" font-size="20" font-weight="600" fill="var(--ink)">Country, people,</text><text x="52" y="118" font-size="20" font-weight="600" fill="var(--ink)">services today</text><text x="52" y="146" font-size="13" fill="var(--mute)">Grid factor 0.675 · INR</text>
+<rect x="294" y="34" width="232" height="128" fill="var(--bg)"/><text x="312" y="66" font-size="13" fill="var(--mute)">2 · Project</text>
+<g fill="var(--ink)"><rect x="312" y="82" width="140" height="10"/><rect x="312" y="102" width="190" height="10" opacity=".55"/><rect x="312" y="122" width="110" height="10" opacity=".3"/></g><text x="312" y="152" font-size="13" fill="var(--mute)">Cost · income · running cost</text>
+<rect x="34" y="190" width="492" height="118" fill="var(--bg)"/><text x="52" y="222" font-size="13" fill="var(--mute)">3 · Who pays for it</text>
+<rect x="52" y="238" width="180" height="34" fill="#176b42"/><rect x="232" y="238" width="190" height="34" fill="var(--ink)"/><rect x="422" y="238" width="86" height="34" fill="#c9c9c4"/>
+<text x="62" y="260" font-size="14" fill="#fff">Grant 35%</text><text x="242" y="260" font-size="14" fill="var(--bg)">Loan 45%</text><text x="430" y="260" font-size="14" fill="#17231c">Own 20%</text><text x="52" y="294" font-size="13" fill="var(--mute)">Loan test: lowest DSCR 1.31x · repayable</text>
+<rect x="34" y="336" width="492" height="110" fill="var(--bg)"/><rect x="34" y="336" width="12" height="110" fill="#f1d600"/><text x="66" y="368" font-size="13" fill="var(--mute)">4 · Decision</text><text x="66" y="402" font-size="26" font-weight="600" fill="var(--ink)">Good for society,</text><text x="66" y="432" font-size="26" font-weight="600" fill="var(--ink)">needs a grant</text>
+<path d="M150 162v28M410 162v28M280 308v28" data-x="1" stroke="var(--ink)" stroke-width="2"/></g></svg>
+</div>
+<div hidden class="qs-old">
+<div><b>Does it pay for itself?</b>Net present value, internal rate of return and payback, worked out from cost, income and running cost.</div>
+<div><b>How much grant does it need?</b>The viability gap: the smallest grant that lets the project break even.</div>
+<div><b>Can a loan be repaid?</b>Debt service coverage, debt capacity and affordability for three funding options side by side.</div>
+<div><b>Is it worth it for society?</b>Economic returns with the value of CO₂ avoided and climate losses prevented, and who pays and who benefits.</div>
+</div>
+<p class="note" style="margin-top:40px">Read the <a href="#guide">guidebook</a> for a full walk-through. Figures are for screening and early structuring, not final investment decisions.</p>
+</section>
+
+<section class="view" id="v-res">
+<div class="phd"><p class="kick">Resources</p><h2>Resources</h2>
+<p class="mute" style="max-width:70ch">Further reading for city officials preparing climate projects: standards, methods, data and programmes that help prepare projects for funding. The built-in list grows as new documents become available. Add your own below; they are saved with your work.</p></div>
+<div id="reslist"></div>
+<details style="margin-top:22px" id="resadd"><summary>Add a resource of your own</summary>
+<div class="grid2" style="gap:12px;margin-top:10px">
+<label class="f"><span>Title</span><input autocomplete="off" type="text" id="res_t" maxlength="200"><span></span></label>
+<label class="f"><span>Link</span><input autocomplete="off" type="url" id="res_u" placeholder="https://"><span></span></label>
+<label class="f"><span>Type</span><select autocomplete="off" id="res_k"><option>Standard or method</option><option>Guidance</option><option>Data</option><option>Funding programme</option><option>Case study</option><option>Report</option></select><span></span></label>
+<label class="f"><span>Note</span><input autocomplete="off" type="text" id="res_n" maxlength="300" placeholder="Why it is useful"><span></span></label></div>
+<button class="btn pri" data-act="resadd">Add to the list</button></details>
+<div class="abx abcta pgcta"><div><p class="kick gold">Next step</p><h2>Ready to test a project?</h2><p>Use these sources to fill in a project, then see what it costs, what it earns and how it could be paid for.</p></div><div class="abctab"><a class="btn abw1" href="#city">Start a new assessment →</a><div class="abcta2"><a class="btn" href="#guide">Read the Guide</a><a class="btn" href="#contact">Contact us</a></div></div></div>
+</section>
+
+<section class="view" id="v-faq">
+<style>.faqw{max-width:80ch}.faqw h3{margin:1.4em 0 .4em;font-size:20px}.faqi{border-bottom:1px solid var(--line);padding:8px 0}.faqi summary{cursor:pointer;font-weight:600}.faqi p{margin:.5em 0 .2em}#faqq{width:100%;max-width:520px;min-height:44px;padding:0 12px;font-size:16px}</style>
+<div class="phd"><p class="kick">Learn</p><h2>FAQs</h2><p class="mute">Answers to common questions about project assessments, financial calculations and financing options.</p></div><div class="faqw">
+<input type="search" id="faqq" autocomplete="off" placeholder="Search the questions, for example DSCR, grant or units" aria-label="Search the questions">
+<div id="faqbody"></div></div>
+<div class="abx abcta pgcta"><div><p class="kick gold">Next step</p><h2>Question not answered here?</h2><p>Write to the founder from the Contact us page, or start an assessment and learn by doing.</p></div><div class="abctab"><a class="btn abw1" href="#city">Start a new assessment →</a><div class="abcta2"><a class="btn" href="#contact">Contact us</a><a class="btn" href="#guide">Read the Guide</a></div></div></div>
+</section>
+
+<section class="view" id="v-about">
+<div class="abw2" id="aboutw">
+<nav class="absub" aria-label="On this page"><button type="button" data-act="abjump" data-to="abwhat">About</button><button type="button" data-act="abjump" data-to="abhelp">How it helps</button><button type="button" data-act="abjump" data-to="abhow">How it works</button><button type="button" data-act="abjump" data-to="abres">Resources</button><button type="button" data-act="abjump" data-to="ablim">Limitations</button><a class="btn pri sm" href="#city">Start a new assessment</a></nav>
+<div class="abx abhero2">
+<div class="abhl"><p class="kick abname">Climate Investment Modelling and Bankability (CLIMB)</p><h2>Turning climate ambitions into investment-ready projects</h2>
+<p class="ablead">A practical project-screening and financial modelling tool that helps cities assess climate-related infrastructure projects, understand their financing requirements and identify suitable pathways to implementation.</p>
+<p class="mute">Cities often have ambitious climate action plans but struggle to translate priorities into financially viable projects. CLIMB brings project assessment, financial modelling and financing options into one accessible platform.</p>
+<div class="row"><a class="btn pri" href="#city">Start a new assessment →</a><button class="btn" data-act="tour">Explore the demo</button></div></div>
+<div class="abcard abstair"><p class="kick mute2">From idea to investment assessment</p>
+<div class="stair" role="list" aria-label="Four stages, from idea to investment assessment"><a role="listitem" class="s1" href="#city"><b>01</b>Your city</a><a role="listitem" class="s2" href="#projects"><b>02</b>Your projects</a><a role="listitem" class="s3" href="#projects"><b>03</b>Financial results</a><a role="listitem" class="s4" href="#home"><b>04</b>Dashboard and reports</a></div>
+<p class="note">Four connected stages build a prioritised pipeline of potential climate investments.</p></div>
+</div>
+<div class="abx abwhite" id="abwhat"><div class="ab2"><div><p class="kick">What is CLIMB?</p><h2>A free preliminary screening tool for climate and infrastructure projects</h2></div>
+<div><p>CLIMB helps users evaluate proposed projects, understand their financial implications and determine which financing approaches may be appropriate.</p><p>From an initial project idea to a comparative investment assessment, it provides a structured way to examine project feasibility and build a prioritised pipeline of potential investments.</p>
+<p class="abdf"><b>Designed for</b></p><div class="abchips"><span>Urban local bodies</span><span>City officials</span><span>Project developers</span><span>Consultants</span><span>Development practitioners</span></div></div></div></div>
+<div class="abx"><p class="kick">Capabilities</p><h2>What can CLIMB help you do?</h2>
+<div class="abcaps">
+<div class="abcard"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="7" ry="2.6"/><path d="M5 5v14c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6V5"/><path d="M5 12c0 1.4 3.1 2.6 7 2.6s7-1.2 7-2.6"/></svg><h3>Assess project costs and benefits</h3><p>Estimate capital expenditure, annual operating costs, potential revenue and savings, greenhouse gas emission reductions, and avoided climate-related losses.</p></div>
+<div class="abcard"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><h3>Understand financial viability</h3><p>Examine project cash flows, payback periods, net present value, internal rate of return and potential funding gaps.</p></div>
+<div class="abcard"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h6a4 4 0 0 0 0-8h-4a4 4 0 0 1 0-8h6"/></svg><h3>Explore financing pathways</h3><p>Compare illustrative financing structures involving grants, loans, municipal bonds, leases and public-private partnerships (PPPs). Assess whether project-generated revenue or savings may be sufficient to support debt repayment.</p></div>
+<div class="abcard"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h12M4 11h9M4 16h6"/><path d="M14 16l2.5 2.5L21 14"/></svg><h3>Build and prioritise a project pipeline</h3><p>Assess multiple projects, compare their financial and climate-related performance, and identify projects that may warrant further preparation.</p></div>
+<div class="abcard"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg><h3>Generate decision-support outputs</h3><p>Prepare downloadable assessment reports, project concept notes and Excel workbooks to support project discussions, planning and further appraisal.</p></div>
+</div></div>
+<div class="abx" id="abhelp"><div class="ab2 hphd"><div><p class="kick">Why it matters</p><h2>How CLIMB helps cities</h2></div><p class="ablead mute">Cities rarely lack climate ideas. What they lack is the evidence funders need. CLIMB turns each idea into numbers, matches it to a suitable form of finance and packages it into documents a city can share.</p></div><ol class="hpflow" aria-label="From climate idea to ready-to-share concept"><li class="f1">Climate idea</li><li class="hpar" aria-hidden="true">→</li><li class="f2">Evidence</li><li class="hpar" aria-hidden="true">→</li><li class="f3">Finance route</li><li class="hpar" aria-hidden="true">→</li><li class="f4">Ready-to-share concept</li></ol><div class="hpg"><article class="hpc"><p class="hpn"><span>01</span><svg class="hpi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><rect x="6" y="11" width="3" height="7"/><rect x="11" y="7" width="3" height="11"/><rect x="16" y="4" width="3" height="14"/></svg></p><h3>Report with numbers, not just intentions</h3><p class="hpl">Every project is assessed the same way, so a city can present its climate pipeline as one consistent portfolio.</p><ul><li>Capital and operating costs, plus revenue and savings</li><li>Greenhouse gas reductions, based on the city's own grid emission factor</li><li>Avoided climate-related losses</li><li>Net present value, internal rate of return, payback and funding gap</li></ul><p class="hpf">Useful for council approvals, climate action plan progress and state or national programme submissions.</p></article><article class="hpc hpd"><p class="hpn"><span>02</span><svg class="hpi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><path d="M16 5H10a3.5 3.5 0 0 0 0 7h4a3.5 3.5 0 0 1 0 7H8"/></svg></p><h3>Match each project to the right money</h3><p class="hpl">The barrier is often not a lack of funding but projects that aren't ready for it. CLIMB answers a funder's first questions before the meeting.</p><ul><li>Can the project's revenue or savings repay a loan?</li><li>How large is the funding gap a grant must close?</li><li>Which route fits: grants, loans, municipal bonds, leases or PPPs?</li><li>Can the city carry more debt, given its borrowing capacity?</li></ul><p class="hpf">Projects sort into close to bankable, blended finance or grant-led, which is the sorting lenders and development banks expect.</p></article><article class="hpc"><p class="hpn"><span>03</span><svg class="hpi" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg></p><h3>Showcase ideas as project concepts</h3><p class="hpl">Present a prioritised pipeline instead of a wish list, in formats funders and consultants already use.</p><ul><li>Project concept notes, the format most funders ask for first</li><li>Assessment reports to share with partners</li><li>Excel workbooks that consultants and lenders can check and build on</li><li>A dashboard ranking projects by investment, financial performance and climate benefit</li></ul><p class="hpf">A clear starting point for conversations with financiers and project preparation facilities.</p></article></div><p class="hpnote"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5"/><path d="M12 16.5h.01"/></svg><span>CLIMB prepares cities to approach financiers; it does not connect them to funders. Its outputs are screening-level assessments and concept notes, not detailed project reports or funding commitments.</span></p></div>
+<div class="abx abdark" id="abhow"><p class="kick gold">How CLIMB works</p><h2>Four connected stages</h2><p class="abdl">Take a project from an initial idea to a structured investment assessment.</p>
+<div class="abstg" role="list" aria-label="How CLIMB works, in four stages">
+<a class="abst" role="listitem" href="#city"><span class="abn">01</span><b>Your city</b><strong>Establish the local context.</strong><span>Enter your city's population, municipal finances, existing debt obligations, electricity grid emission factor and relevant climate information.</span><span class="abo"><i>Your output</i>A city profile that provides the financial and contextual baseline for assessing proposed projects, including an indication of borrowing capacity where sufficient data is available.</span></a>
+<a class="abst" role="listitem" href="#projects"><span class="abn">02</span><b>Your projects</b><strong>Define the project and its financial assumptions.</strong><span>Enter project details, sector, scale, implementation costs, annual income, operating expenditure, expected savings, climate benefits and proposed funding arrangements.</span><span class="abo"><i>Your output</i>Estimated capital investment, operating costs, annual cash flows, greenhouse gas reductions and other project benefits.</span></a>
+<a class="abst" role="listitem" href="#projects"><span class="abn">03</span><b>Financial results</b><strong>Understand what the project means financially.</strong><span>CLIMB evaluates project cash flows, financial returns, payback, funding gaps and indicative debt repayment capacity across alternative financing scenarios.</span><span class="abo"><i>Your output</i>A comparative assessment of financial viability, potential grant requirements, loan affordability and the implications of different funding structures.</span></a>
+<a class="abst" role="listitem" href="#home"><span class="abn">04</span><b>Dashboard and reports</b><strong>Turn individual assessments into a project pipeline.</strong><span>Review, rank and compare assessed projects through a consolidated dashboard. Examine their investment requirements, financial performance and climate-related benefits.</span><span class="abo"><i>Your output</i>A consolidated project portfolio, downloadable assessment reports, concept notes and Excel workbooks.</span></a>
+</div></div>
+<div class="abx" id="abres"><p class="kick">Tools and resources</p><h2>Know what's behind every number</h2><p class="mute">Supporting resources help you understand the assumptions, methods and information behind your assessments.</p>
+<div class="abtools">
+<a class="abcard" href="#library"><h3>Library</h3><p>Indicative unit costs, emission factors, financial assumptions and financing benchmarks.</p></a>
+<a class="abcard" href="#res"><h3>Resources</h3><p>Relevant standards, datasets, guidelines, programmes and institutional references.</p></a>
+<a class="abcard" href="#guide"><h3>Guide</h3><p>An explanation of the assessment methodology, financial indicators, assumptions and calculation formulas.</p></a>
+<a class="abcard" href="#faq"><h3>FAQs</h3><p>Answers to common questions about project assessments, financial calculations and financing options.</p></a>
+<button type="button" class="abcard" data-act="tour"><h3>Demo</h3><p>A guided walkthrough using a sample project to demonstrate the platform's features and outputs.</p></button>
+</div>
+<div class="ablim" id="ablim"><div><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.4v.1"/></svg><h2>Understanding the limitations</h2><p>CLIMB is designed for preliminary project screening and decision support. Its results should be interpreted as indicative assessments based on the information and assumptions entered by the user.</p></div>
+<ul><li>It does not replace a detailed project report (DPR), feasibility study, detailed financial appraisal, environmental and social due diligence, credit assessment or lender approval.</li><li>Financing scenarios are illustrative and do not represent funding commitments or offers from financial institutions.</li><li>Unit costs, emission factors and other reference values are indicative benchmarks and should be reviewed and localised before being used for investment decisions.</li><li>The quality of the results depends on the accuracy, completeness and suitability of the input data.</li></ul></div>
+</div>
+<div class="abx abcta"><div><h2>Start exploring CLIMB</h2><p>Whether you are assessing a single climate project or developing a broader municipal investment pipeline, CLIMB provides a structured starting point for understanding project costs, financial viability and potential financing pathways.</p></div>
+<div class="abctab"><a class="btn abw1" href="#city">Start a new assessment →</a><div class="abcta2"><button class="btn" data-act="tour">Explore the demo</button><a class="btn" href="#faq">Read the FAQs</a></div><a class="btn" href="#contact">Share feedback</a></div></div>
+<div class="abx abfoot"><div class="ab2">
+<div><p class="kick gold">Founder</p><div id="founder"></div><p>CLIMB is an independent initiative developed to make climate project assessment and financial structuring more accessible to cities and practitioners.</p><p class="abwhite2">Suggestions, questions and feedback are welcome. <a href="#contact">Contact us</a></p></div>
+<div><p class="kick gold">Licence and terms</p><p>CLIMB is made available under the <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution 4.0 International (CC BY 4.0)</a> licence, subject to the applicable licence terms. Users may share and adapt material covered by the licence for any purpose with appropriate attribution.</p>
+<p>The licence does not automatically cover third-party datasets, external resources, trademarks or other materials that may carry separate terms. Please refer to the <button class="linkbtn" data-act="terms">Terms and Conditions</button> for additional information about platform usage, data handling and limitations.</p>
+<p><b>Your workspace and project assessments:</b> Project information is intended to remain within your own account and workspace, subject to the platform's actual storage, security and privacy arrangements. Do not enter confidential or sensitive information unless the platform's data-handling arrangements have been reviewed.</p></div>
+</div><div class="abbot"><span>© 2026 Shubh Dhadiwal.</span><span>CLIMB — Climate Investment Modelling and Bankability</span></div></div>
+</div>
+</section>
+<section class="view" id="v-account">
+<div class="phd"><p class="kick">Plan · My account</p><h2 id="achead">My account</h2><p class="mute" id="acsub" style="max-width:70ch">Create a demo account to keep track of your city, your projects and how far each one has got.</p></div>
+<p class="acdemo" role="note"><b>Demo only.</b> This shows how accounts would work in a full version of CLIMB. Your account is kept in this browser only: there is no password, nothing is sent anywhere, and anyone using this browser can open it. Your city and projects are saved the same way as before.</p>
+<div id="acctw"></div>
+</section>
+<section class="view" id="v-contact">
+<div class="phd"><p class="kick">About</p><h2>Contact us</h2><p class="mute">Feedback, a question, an idea for working together or a problem to report: write it here, and Send opens your own email app with the message ready to send to the address you choose. You can also message the founder on LinkedIn.</p></div>
+<div class="ctw">
+<form class="fbf abcard" id="fbform" novalidate>
+<p class="note" style="margin-top:0">Send opens your own email app with the message ready to send to the address you choose. Press send in your email app to deliver it. If no email app opens, copy the address and write to it directly. Nothing you type here is saved in CLIMB.</p>
+<label>What's this about?<select id="fbtype" data-fb="1"><option>Feedback or suggestion</option><option>Question</option><option>Collaboration</option><option>Problem</option><option>Other</option></select></label>
+<label>Your message <span class="note">(needed)</span><textarea id="fbmsg" data-fb="1" rows="7" maxlength="1500" aria-describedby="fbcount fberr"></textarea><span class="note" id="fbcount">0 of 1,500 characters</span></label><p class="fberr" id="fberr" role="alert" hidden>Please write a message first.</p>
+<div class="ctf2"><label>Your name <span class="note">(optional)</span><input id="fbname" data-fb="1" type="text" autocomplete="name"></label>
+<label>Organisation <span class="note">(optional)</span><input id="fborg" data-fb="1" type="text" autocomplete="organization"></label></div>
+<label>Email for a reply <span class="note">(optional)</span><input id="fbmail" data-fb="1" type="email" autocomplete="email"></label>
+<div class="row"><a class="btn pri" id="fbsend" href="https://www.linkedin.com/in/shubh-dhadiwal/" target="_blank" rel="noopener">Send by email</a></div></form>
+<aside class="ctside"><div class="abcard"><p class="kick">Write directly</p><p><a href="https://www.linkedin.com/in/shubh-dhadiwal/">LinkedIn</a></p></div>
+<div class="abcard"><p class="kick">Founder</p><div id="ctfounder"></div></div>
+<div class="abcard"><p class="kick">Before you write</p><p>Many questions are answered in the <a href="#faq">FAQs</a> and the <a href="#guide">Guide</a>.</p></div></aside>
+</div>
+</section>
+
+
+<section class="view" id="v-guide">
+<style>
+.gb{display:grid;grid-template-columns:220px minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:860px){.gb{grid-template-columns:minmax(0,1fr)}.gb nav{position:static!important;display:flex;flex-wrap:wrap;gap:6px}}
+.gb nav{position:sticky;top:90px;display:grid;gap:2px}.gb nav button{text-align:left;background:none;border:0;border-left:3px solid var(--line);padding:6px 10px;cursor:pointer;font-size:15px;min-height:36px}
+.gb nav button:hover{border-color:var(--acc)}
+.gb article{max-width:72ch}.gb article h3{font-size:24px;margin-top:1.6em;padding-top:10px;border-top:2px solid var(--ink)}
+.gb ol,.gb ul{padding-left:1.3em}.gb li{margin:.35em 0}
+.gb .box{background:var(--soft);padding:14px 16px;margin:14px 0}
+</style>
+<div class="phd"><p class="kick">Resources</p><h2>Guidebook</h2>
+<p class="mute" style="max-width:70ch">How to use CLIMB (Climate Investment Modelling and Bankability), from first entry to a funding structure you can discuss with seniors and lenders.</p></div>
+<div class="gb">
+<nav aria-label="Guide sections" id="gbnav"><button data-gto="g1">1. What the tool does</button><button data-gto="g2">2. Before you start</button><button data-gto="g3">3. Step 1: your city</button><button data-gto="g4">4. Step 2: add a project</button><button data-gto="g5">5. Reading the results</button><button data-gto="g6">6. Comparing funding options</button><button data-gto="g7">7. Dashboard and what-if</button><button data-gto="g8">8. Library</button><button data-gto="g9">9. Saving and exporting</button><button data-gto="g10">10. Common questions</button><button data-gto="g11">11. Next step: full project appraisal</button><button data-gto="g12">12. Where to take it next</button><button data-gto="g13">13. Definitions</button></nav>
+<article>
+<h3 id="g1">1. What the tool does</h3>
+<p>The tool helps a local body decide which climate projects to take forward and how to pay for them. For each project it estimates the capital cost, the yearly income and running cost, the greenhouse gas reduction and the avoided climate losses. It then tests whether the project can recover its cost, how much grant it needs, and whether a loan could be repaid from the project's own surplus.</p>
+<p>It is a screening and early structuring tool. Use it to prepare concept notes, to rank a long list, and to start discussions with funders. A detailed project report and a lender's own appraisal are still required before investment.</p>
+<div class="box">No training needed. Every financial term has an <span class="i" aria-hidden="true">i</span> with its definition and formula. Your entries save automatically.</div>
+<h3 id="g2">2. Before you start</h3>
+<p>Collect what you can. Missing figures can be estimated with the size calculators and the unit cost library.</p>
+<ul><li>Population, households and the local body's annual revenue.</li><li>12 months of electricity and fuel bills for the sites involved.</li><li>Asset counts: streetlights, buses, length of drains and pipes, waste generated.</li><li>Recent tender prices or supplier quotes.</li><li>Staff numbers and pay scales for running the asset.</li><li>User charges, fares or tariffs, if the project earns revenue.</li><li>Flood or heat damage records, for adaptation projects.</li></ul>
+<h3 id="g3">3. Step 1: your city</h3>
+<ol><li>Open <b>Your city</b>.</li><li>Enter the city name and local body.</li><li>Pick the <b>country</b>. The grid emission factor and currency are set automatically. If your state or utility publishes its own grid factor, enter it in the optional field.</li><li>Enter the local body's <b>annual revenue</b>. It is used to test whether loan repayments are affordable.</li><li>Optional: population, households, waste per person, streetlights and drains. These pre-fill the size calculators.</li><li>Optional: <b>climate data</b>: air temperature now and projected, land surface temperature (LST), sea level rise and annual rainfall with its projected change. Solar output is reduced for warming, and avoided flood losses move with rainfall; everything else goes into the concept note as climate context.</li><li>Optional: the <b>city greenhouse gas inventory by sector (GPC)</b>: tonnes of CO₂e a year for each sub-sector of stationary energy (residential, commercial and institutional, industry and others), transport and waste, for the baseline year and, if you have them, the projections for 2030, 2040 and 2050 and the city's targets. Each project then shows its share of its sub-sector, of the city total and of the gap to each target.</li></ol>
+<h3 id="g4">4. Step 2: add a project</h3>
+<p>Open <b>Your projects</b> and press <b>New project</b>. Work through the six numbered steps. A running total appears under each step and the result on the right updates as you type.</p>
+<ol><li><b>What is the project?</b> Pick the sector and the action. The action sets the project type (mitigation, adaptation or both), typical life, maintenance rate and unit cost. Add the <b>start date</b> (month and year construction begins) and the <b>projected life</b>. With a start date, the cash flow shows real years, prices are raised from the price year to the start year at the growth rates, the NPV is also shown in today's money, and the project is placed in the <b>short term</b> (starts within 3 years), <b>medium term</b> (4 to 7 years) or <b>long term</b> (8 years or more). You can override the timeline.</li>
+<li><b>What will it cost to build?</b> Enter the size in the unit shown (such as kWp or km). The unit cost fills in from the library; replace it with a local rate if you have one. Use <b>Help me work out the size</b> if you do not know the size. Add parts with their own unit and price, such as chargers or gauge stations, under <b>Sub-components</b>, and change design, contingency, taxes and land under <b>Design, contingency, taxes and land</b>. If you already have a total from a detailed report, press <b>I already have a total</b>. Under <b>Sub-components</b>, add parts that have their own unit and price, such as gauge stations, cameras and sirens in a flood warning system, chargers for electric buses, or bioswales and a retention pond in a drainage project. Their total is added to the capital cost.</li>
+<li><b>What will it earn or save each year?</b> Enter electricity saved or generated, and any units sold with their price. Fuel savings and other income are under <b>More income and savings</b>. Pick the <b>fuel saved</b> (diesel, petrol, CNG or LPG): the unit and the emission factor follow the fuel. If new electricity use (such as bus charging) comes partly from renewable power, enter that share. If the project will sell <b>carbon credits</b>, enter the price per tonne, the share sold and the yearly cost of registration and verification.</li>
+<li><b>What will it cost to run?</b> Enter extra staff and salaries. Maintenance is set from the action; change it if needed.</li>
+<li><b>Climate and wider benefits.</b> The CO₂ reduction is calculated from electricity and fuel saved. If you enter the grid factors expected in 2030, 2040 and 2050 in <b>Your city</b>, the electricity part falls year by year as the grid gets cleaner, and the results show the cut in year 1, the last year and on average. For waste projects, the <b>methane helper</b> counts landfill methane as the waste would have decayed over the years (first order decay), with a decay rate that follows the city's temperature and rainfall. For sewage projects, the <b>wastewater helper</b> compares the methane and nitrous oxide from the way sewage is handled now with the way it will be handled after the project, using IPCC 2019 defaults, with BOD per person for the city's country. For adaptation projects, enter the value exposed to flooding or heat, the share damaged in an event, the chance of the event in a year and the share the project prevents. The <b>inventory sub-sector (GPC)</b> is picked from the action; change it if needed. Under <b>Jobs created</b>, type your own jobs figures or jobs per million of build cost from a local study; otherwise published factors are used where they exist.</li>
+<li><b>How could it be paid for?</b> Set three funding options. For each, enter the grant and loan shares and pick a financing route. A typical interest rate and tenor fill in. The result row shows whether the surplus can repay the loan.</li></ol>
+
+<h3 id="g5">5. Reading the results</h3>
+<p>The coloured panel gives the overall reading:</p>
+<ul><li><b class="good">Pays for itself</b>: NPV is above zero. Income and savings recover the full cost. Commercial loans, bonds or a PPP can be considered.</li><li><b>Good for society, needs a grant</b>: NPV is below zero but the economic NPV is above zero. The project merits grant, climate fund or concessional finance equal to at least the viability gap.</li><li><b class="bad">Needs a rethink</b>: both are below zero. Reduce cost, add revenue, phase the project, or seek a large grant.</li></ul>
+<p>Below the panel are eight key numbers: NPV, IRR, payback, grant needed, cost per tonne of CO₂e, economic NPV, the lowest DSCR of the most suitable funding option and the greenhouse gas cut a year. Press any <span class="i" aria-hidden="true">i</span> for the definition and formula. <b>All results</b> lists the full set, including cost recovery, break-even income and levelised cost. <b>What if a figure is 20% off?</b> shows how sensitive the NPV is to cost, income and running cost.</p>
+<p><b>Greenhouse gases.</b> The tool counts carbon dioxide (CO₂), methane (CH₄) and nitrous oxide (N₂O) and adds them up as tonnes of CO₂ equivalent (tCO₂e), using the 100-year global warming potentials of the IPCC Fifth Assessment Report (AR5): CO₂ 1, CH₄ 28, N₂O 265. These are the values used for Paris Agreement reporting. Electricity uses the grid factor of your country as published: some official factors, such as India's CEA factor, cover CO₂ only, and the source note in the Library says which. Diesel saved counts 2.68 kg CO₂ a litre plus CH₄ and N₂O at the IPCC 2006 defaults for road diesel (3.9 kg of each per TJ, about 0.04 kg CO₂e a litre in all). Methane from waste and nitrous oxide from composting are worked out by the methane helper in step 5, and methane and nitrous oxide from sewage by the wastewater helper (IPCC 2019 Refinement, Vol. 5, Ch. 6: organic load = people × BOD per person × 365 × I; methane = load × Bo 0.6 × MCF of each treatment or river; nitrous oxide = nitrogen × emission factor × 44/28) and shown under <b>Greenhouse gases cut a year, by gas</b>, with the fuel gases. Each box shows the worked-out figure in grey italics; type your own figure to replace it. <b>Greenhouse gas cut by gas</b> in the results, the PDF and the Excel file shows the split.</p>
+<p><b>Inflow and outflow.</b> The 30-year cash flow table shows, for each year, the <b>outflow</b> (money going out: the build cost, then running and replacement costs) and the <b>inflow</b> (money coming in: income from users, savings on bills, carbon credit sales). <b>Net cash flow</b> is inflow minus outflow; <b>cumulative</b> is the running total, which turns positive in the payback year. Grants and loans are not inflow: they are ways of paying for the build and are tested under funding options.</p>
+<p><b>Climate finance blocks.</b> The results also show: <b>Bankability</b> (six signals a lender looks for: own income, running costs covered, viable or a modest grant, a loan that repays, measured climate benefit, start date and owner set; Strong, Moderate or Weak); <b>Contribution to the city's climate targets</b> (from the inventory in Your city); <b>Jobs created</b>; <b>Climate data: effect on this project</b>; and <b>Climate finance</b> (mitigation or adaptation, the green bond category under the ICMA Green Bond Principles, how much other money each unit of grant brings in, and carbon credit income).</p>
+<p><b>How your city's climate data links to adaptation projects.</b> When the action is an adaptation action, step 5 shows which climate figures from Your city it uses, and flags any that are missing. Rain and flooding actions (drains, retention ponds, bioswales, flood early warning) use annual rainfall and its projected change: if you choose Yes, avoided losses are multiplied by (1 + rainfall change), on the simple assumption that flood losses rise in step with rainfall. Rainwater harvesting uses annual rainfall: water collected = roof or ground area × rainfall ÷ 1,000 × 0.8, and it counts as a saving when you give the price of the water it replaces. Coastal actions (sea walls, dikes, mangroves) use sea level rise to show the extra height to allow for in the design, as context only. Heat actions (cool roofs, street trees, urban forests) show the projected warming and the heat island gap (land surface temperature minus air temperature) as context, because the cooling depends on the site; put a money figure from a local heat study under avoided losses or Other benefits.</p>
+<h3 id="g6">6. Comparing funding options</h3>
+<p>Each option splits the capital cost into four kinds of money, so a grant is never treated as a loan:</p><ol><li><b>Grants and other money not repaid</b>: government transfers and scheme grants, viability gap funding, climate fund grants, city climate fund grants, CSR and philanthropy. They lower the amount to finance.</li><li><b>Loans, bonds and leases</b>: repaid with interest. Only these are tested with the interest rate, tenor and DSCR.</li><li><b>The city's own money</b>: whatever is left, from the budget, taxes, charges or land value capture.</li><li><b>Private partner, delivery or risk-sharing</b> (optional): PPP, energy performance contracts and ESCOs, power purchase agreements, equity, guarantees and insurance. These change who builds, runs or carries the risk; they are not grants or loans.</li></ol><p>A city climate fund usually gives grants, but some lend: pick it under grants or under loans to match how yours works. Crowdfunding comes in three forms: donation-based crowdfunding is a grant, lending-based crowdfunding is a loan repaid with interest, and equity crowdfunding is ownership, so it goes under Private partner, delivery or risk-sharing, not under loans. Every choice has an <span class="i" aria-hidden="true">i</span> with its formal definition. Typical mixes: grant + own funds suits projects with little revenue, such as drainage; grant + concessional loan suits projects with some surplus but a viability gap; a loan, bond, lease or PPP suits projects that pay for themselves.</p>
+<p>For each option the tool reports the lowest DSCR, the largest loan the surplus can carry, the highest yearly repayment as a share of the local body's revenue, and the return on own funds. <b>Who pays and who benefits</b> splits the money by taxpayers, the city, users and lenders, and shows how much benefit reaches lower-income households.</p>
+<h3 id="g7">7. Dashboard and what-if</h3>
+<p>The dashboard shows every project as a card with a coloured band: green pays for itself, yellow needs a grant, red needs a rethink. Filter by type and by timeline (short, medium or long term), and sort by return, grant needed or cost per tonne. <b>Pipeline by timeline</b> adds up the projects, cost and greenhouse gas cut in each group. Click a card to open the <b>what-if</b> panel. Move the sliders to change capital cost, income, running cost, grant share, loan share, interest rate and tenor. Press <b>Save these funding settings</b> to keep a funding structure as option B of the project. <b>Rank and track projects</b> lets you score projects and record their stage.</p>
+<p><b>Scoring.</b> Each project gets 1 (low) to 3 (high) on eight criteria, for a total out of 24. Four are about what it achieves: climate impact, financial viability (worked out from the results), climate risk reduction and scalability. Four are about whether it can be delivered: <b>city development priority</b> (how far it fits the city's development plans and climate action plan), <b>political acceptability</b> (will leaders and the public back it), <b>technology readiness</b> (is it proven and can it be run locally) and <b>funding secured</b> (how much money is lined up). The <b>Scoring guide</b> under the table says what 1, 2 and 3 mean for each, so the scores can be explained and defended. Note why you gave each score.</p>
+<p><b>Bundling small projects.</b> Small projects are often too small for a bond or a lender on their own. Under <b>Bundle small projects into one package</b>, tick the projects to group and set the share borrowed, interest rate and tenor. The package adds up capital cost, yearly cash flows and greenhouse gas cut, gives the combined NPV, IRR and economic NPV, works out the yearly repayment and the lowest DSCR of the combined surplus, and tests whether the package is big enough. There is no single minimum size: it depends on the country, the market and the lender, so type the smallest deal your bank, development bank or bond arranger will take, or the size of recent municipal bond issues in your country.</p>
+<h3 id="g8">8. Library</h3>
+<ul><li><b>Unit costs</b>: the price used for each item, shown in the currency set in Your city. Each item shows its <b>reference price</b> in the currency it was found in (for example 300 INR). To see prices in your currency, pick it in <b>Show prices in</b> at the top of Unit costs. Every reference price is then converted at the saved market rate (11 Dec 2026). If you need a different rate, open <b>Use my own rate instead</b> under it. Enter a local rate to replace a reference rate, add your own items, or hide items you do not need. Your own items appear in the <b>Priced with</b> dropdown of every project.</li><li><b>Actions</b>: 735 climate actions with type, life and unit cost. Start a project from any action, edit an action's life, maintenance or unit cost, add your own actions, or delete ones you do not need.</li><li><b>Finance options</b>: 105 instruments, each tagged with its kind (grant, loan, bond or lease, the city's own money, or private partner, delivery or risk-sharing), with its formal definition, who pays, who benefits, the effect on lower-income households and typical terms. Filter by kind.</li><li><b>Grid factors and exchange rates</b>: values by country and currency, plus the electricity price per kWh used to value electricity saved or generated. Prices are filled in where a source is listed (India and Malaysia so far); for other countries, type your local price. Enter an official or current value to replace one, or add your own state or regional grid factor and any missing currency.</li><li><b>How the numbers work</b>: all definitions and formulas.</li></ul>
+<h3 id="g9">9. Saving and exporting</h3>
+<p>Entries save automatically to your own account and are not visible to others. <b>Save</b> saves your entries straight away and lets you save a backup file, load a backup on another device or start again. <b>Export</b> downloads a PDF (one project or all of them) or an Excel file with all projects and results. The PDF comes in four formats: the <b>full report</b>; a <b>one-page concept note</b> with the key figures, climate impact, funding and bankability on a single page; a full <b>concept note</b> that follows a common project preparation template (basic information, project details, impact, cost and revenue model, and alignment with global, national, state and local plans, plus the finance plan, readiness, risks and support requested); and a short <b>project information note (PIN)</b>. The tool fills what it knows and marks the rest "To complete". Add your own text in each project under <b>Concept note details</b>. In each project, <b>Generate results</b> after step 6 checks that the key inputs are filled in and takes you to the results; results also update as you type.</p><p><b>Resources</b> lists standards, data sources and programmes worth reading, with links. Add your own documents there; they are saved with your work.</p>
+<h3 id="g10">10. Common questions</h3>
+<p class="note">More questions and answers, grouped by step and with a search box, are in the <a href="#faq">FAQs</a> tab.</p>
+<p><b>Why does the grant needed exceed the capital cost?</b> When a project earns little or nothing, the grant must also cover the present value of running costs over its life.</p>
+<p><b>Why is the CO₂ reduction small or negative for electric vehicles?</b> Charging uses grid electricity. Where the grid factor is high, savings from fuel are partly offset. The result improves as the grid becomes cleaner or if charging uses solar power.</p>
+<p><b>Which discount rate should I use?</b> The one used by your finance department or the lender. Defaults are 8% financial and 9% economic; change them under <b>Advanced settings</b>.</p>
+<p><b>Why did the cost go up when I added a start date?</b> Prices are entered in today's money. If construction starts in a later year, the tool raises costs and income by their growth rates up to that year. The NPV in today's money is shown beside it. Set the price year under Advanced settings if your figures are from another year.</p>
+<p><b>What are inflow and outflow?</b> Inflow is money coming in to the project each year (income, savings, carbon credits). Outflow is money going out (build cost, running and replacement costs). Net cash flow = inflow − outflow.</p>
+<p><b>How are jobs worked out?</b> From your own figure if you type one. Otherwise: rooftop solar 24.22 job-years per MW to build and 0.5 lasting jobs per MW, ground-mounted solar 2.95 and 0.5, wind 0.76 and 0.5 (CEEW, NRDC and SCGJ, 2019); energy efficiency 7.72 and other renewables 7.49 jobs per million US dollars (Garrett-Peltier, 2017); public transport about 26 and other infrastructure about 17 jobs per million US dollars (Pollin, 2009); and composting about 2.8 lasting jobs for every 10,000 tonnes a year (Institute for Local Self-Reliance). The dollar factors come from United States studies, so treat them as indications. Projects with no building work, such as a policy or a study, get no estimate, and the results say so.</p>
+<p><b>Is crowdfunding a grant or a loan?</b> It depends on the form. Donation-based crowdfunding is not repaid, so pick it under grants. Lending-based crowdfunding (including mini-bonds) is repaid with interest, so pick it under Loan, bond or lease. Equity crowdfunding gives people a share of the project, so it is ownership, not debt: pick Project equity from a sponsor under Partner, delivery or risk-sharing.</p>
+<p><b>What units do the indicators in Your city use?</b> Household size is people per household (population ÷ households). Density is people per km² (population ÷ area). Waste generated is tonnes a day (population × kg per person a day ÷ 1,000). Budget per person and capital cost per person are in your currency. The share of city emissions cut is the projects' yearly greenhouse gas cut as a % of the city's yearly emissions. The grid emission factor is tCO₂e per MWh, which is the same number as kg CO₂e per kWh.</p>
+<p><b>Which currency are amounts in?</b> The one picked in Your city, shown with its code and symbol, such as INR (₹), on results, charts and exports. PDFs write the symbol as letters, such as INR (Rs), because the PDF font has no ₹.</p>
+<p><b>What do I fill in for municipal finances?</b> In Your city: the yearly budget, own-source revenue (property tax, user charges, fees and rents), spending, outstanding debt and yearly debt repayments, from the budget book or audited accounts. Give the year, the source and the status of the figures (official figure, estimate or default assumption). They go into the City profile of the reports and help judge whether the city can carry a loan.</p>
+<p><b>What is the Overview in step 1?</b> Location, main objective, why it is needed, who benefits and the implementing agency. Press Write it from my entries for a short description built from what you entered, then edit it. These feed the background, project description and executive summary of the reports.</p>
+<p><b>I already have a cost from a DPR. Do I still need the unit costs?</b> No. In step 2, pick I know my project cost and type the total; steps 3 to 5 then take totals too. Pick Help me estimate my project cost to work it out from the size × a unit cost from the Library, plus design, contingency and taxes.</p>
+<p><b>Can I see one step at a time?</b> Yes. Each project has six steps, marked Step 1 of 6 to Step 6 of 6, and the bar at the top shows how many are filled. Press One step at a time to show only the step you are on, and Show all steps to go back.</p>
+<p><b>Which funding suits my project?</b> Step 6 has a funding fit check: plain questions such as whether the project earns money, cuts the city's bills or leaves money each year to repay a loan. It says which kinds of funding fit best. The three funding options are illustrative structures for screening, not offers from a funder.</p>
+<p><b>How do I check my inputs before the results?</b> Press Review my inputs. It lists every input and assumption, marks those left at the tool's default value, and flags anything missing, inconsistent or unrealistic. The same checks show under the key numbers, with a button to go to the step that needs a look.</p>
+<p><b>How do I read the results?</b> What this means gives them in plain sentences. The cards show NPV, IRR, payback, grant needed, cost per tonne, economic NPV, the lowest DSCR and the greenhouse gas cut. The doughnut charts show how much of each funding option is grant, loan and own funds. The waterfall chart goes from the capital cost, plus running costs, minus income and savings, to the gap a grant would need to close, all in today's value. Funding options compared says which option looks more suitable and why. All results lists everything in four groups: financial viability, financing requirements, bankability, and climate and development benefits.</p>
+<p><b>What is a good DSCR?</b> DSCR is the money left each year to repay a loan ÷ the yearly repayment. Lenders usually ask for 1.20 to 1.30 in every year; the tool uses 1.25 unless you change it under Advanced settings. The card shows the lowest year of the most suitable funding option.</p>
+<p><b>What are the pipeline groups?</b> On the Dashboard each project is placed in one group: investment-ready, needs feasibility work, needs viability gap funding, or needs a large grant. Press the i beside the heading for the rules.</p>
+<p><b>How are projects ranked, and can I compare them?</b> Rank and track projects scores eight criteria from 1 to 3. All count equally, so each is 12.5% of the total, which is out of 24. The score supports the decision; it does not replace a technical appraisal. Compare projects side by side shows investment, grant needed, viability, bankability, greenhouse gas cut, adaptation benefits, who benefits, readiness and city priority.</p>
+<p><b>What is in the full report?</b> Executive summary, city profile, background and rationale, project description, costs, benefits, financial viability, financing structure, bankability, implementation plan, risks and assumptions, and conclusion and recommendations. The full concept note also starts with an executive summary and ends with conclusions, a financing pathway and next steps.</p>
+<p><b>Is this a full appraisal?</b> No. CLIMB is a preliminary screening. It does not replace a detailed project report (DPR), a full financial appraisal or a lender's due diligence. Every report says so.</p>
+<p><b>Are the unit costs reliable?</b> No, not as local costs. They are indicative benchmarks from published sources, for screening only, and are not verified local costs. Each one is labelled with its status and source, and the Library can be filtered by sector and by source. Replace them with recent local tender rates before a funding proposal.</p>
+<h3 id="g11">11. Next step: full project appraisal</h3>
+<div id="gbfpa"></div>
+<h3 id="g12">12. Where to take it next: support to prepare a project</h3>
+<div id="gbnext"></div>
+<h3 id="g13">13. Definitions</h3>
+<div id="gbdefs"></div>
+</article></div>
+<div class="abx abcta pgcta"><div><p class="kick gold">Next step</p><h2>Try it on your own city</h2><p>Set up your city once, then add a project and follow the steps in this guide.</p></div><div class="abctab"><a class="btn abw1" href="#city">Start a new assessment →</a><div class="abcta2"><button class="btn" data-act="tour">Explore the demo</button><a class="btn" href="#faq">Read the FAQs</a></div></div></div>
+</section>
+
+<section class="view" id="v-home">
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end;margin-bottom:18px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,190px),1fr));padding:1px 0 0 1px;margin-bottom:22px}
+.kpi{padding:14px 16px;border:1px solid var(--line);margin:-1px 0 0 -1px}.kpi svg{width:28px;height:28px;display:block;margin-bottom:6px}.kpi span{font-size:13px;color:var(--mute);display:flex;align-items:center}.kpi b{display:block;font-size:clamp(20px,2.8vw,32px);font-weight:600;line-height:1.15;margin-top:2px}
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.pcard{border:1px solid var(--line);border-top:8px solid var(--acc);padding:14px;cursor:pointer;background:var(--bg);text-align:left;display:block;width:100%}
+.pcard.g{border-top-color:var(--good)}.pcard.b{border-top-color:var(--bad)}.pcard.sel{outline:3px solid var(--ink);outline-offset:-1px}
+.pcard h4{margin:6px 0;font-size:17px;line-height:1.2}.pcard dl{display:grid;grid-template-columns:auto auto;gap:2px 10px;margin:8px 0 0;font-size:14px}.pcard dt{color:var(--mute)}.pcard dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.empty{border:2px dashed var(--line);padding:22px;text-align:center}
+.ncard{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;max-width:760px;margin:6px auto 22px;padding:14px 18px;border:2px solid var(--ink);background:var(--bg)}.ncard svg{width:42px;height:42px;flex:none}.ncard .nct{flex:1 1 230px;min-width:0}.ncard .nct b{display:block;font-size:17px;line-height:1.25}.ncard .nct span{display:block;color:var(--mute);font-size:14px;margin-top:2px}.ncard select{flex:0 1 250px;width:auto;min-width:210px}.ncl{color:var(--mute);font-style:italic}.clink{border:1px solid var(--line);padding:12px 14px;margin:10px 0}.clink ul{margin:6px 0 8px;padding-left:1.2em}.clink li{margin:2px 0}.miss{color:var(--bad);font-weight:600}.nchint{margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);font-size:15px}.nchint a{font-weight:600}
+.wi{display:grid;gap:4px;padding:8px 0;border-bottom:1px solid var(--line)}.wi .lab{display:flex;justify-content:space-between;font-size:14px}.wi .lab b{font-variant-numeric:tabular-nums}
+</style>
+<div class="hero phd"><div><p class="kick">Plan · Dashboard</p><h2 id="hhead">Which climate projects can the city pay for, and how?</h2>
+<p class="mute" style="max-width:62ch;margin:0">Add your projects, then see at a glance which pay for themselves, which need a grant, and whether a loan could be repaid. Click a project to try what-ifs.</p></div>
+<div class="row"><a class="btn" href="#account" id="hacct">My account (demo)</a><button class="btn pri" data-act="newproj">+ Add a project</button></div></div>
+<div class="kpis" id="hkpis"></div>
+<div class="split">
+<div>
+<div class="fbar" id="hfilter" role="group" aria-label="Filter and sort projects"></div>
+<div class="pcards" id="hcards"></div>
+<details open id="hpipe" style="margin-top:22px"><summary>Pipeline groups: where each project stands <button class="i" data-tip="pipe" aria-label="Explain">i</button></summary><div id="hpgrp"></div></details>
+<details id="hplaced" style="margin-top:22px"><summary>Projects by place: country and state</summary><p class="note">Each project's place is set in step 1 (City, State or province, Country). Left blank, it follows Your city. Use the Country, State and Group by options above to show one place or to group the cards.</p><div id="hplace"></div></details>
+<details style="margin-top:22px"><summary>Pipeline by timeline: short, medium and long term</summary><p class="note">Projects are grouped by their start date, set in step 1 of each project. Use the Timeline filter above to show one group.</p><div id="htime"></div></details>
+<details style="margin-top:22px"><summary>Compare all projects in charts</summary><div class="grid2"><div><h3>Project NPV <button class="i" data-tip="npv" aria-label="What is NPV?">i</button></h3><div id="hnpv"></div></div><div><h3>Cost of cutting one tonne of CO₂e <button class="i" data-tip="cpt" aria-label="What is cost per tonne?">i</button></h3><div id="hmacc"></div></div></div></details>
+<details id="hcmpd" style="margin-top:22px"><summary>Compare projects side by side: investment, grant, viability, bankability, benefits and readiness</summary><div id="hcmp"></div></details>
+<details id="hrank"><summary>Rank and track projects</summary><p class="note">Score each project 1 (low) to 3 (high) on what it achieves and on whether it can be delivered. Financial viability is worked out for you. The scoring guide below says what each score means, so the scores can be explained and defended.<button class="i" data-tip="scores" aria-label="Scoring guide">i</button></p><div class="scroll"><table id="htable" style="min-width:1250px"></table></div><details><summary>Scoring guide: what 1, 2 and 3 mean</summary><div id="hguide"></div></details></details>
+<details id="hpack"><summary>Bundle small projects into one package</summary><div id="hbundle"></div></details>
+</div>
+<div class="sticky"><div class="plane" id="hwhat"></div></div>
+</div>
+</section>
+
+<section class="view" id="v-city">
+<div class="phd"><p class="kick">Plan</p><h2>Step 1 · Your city</h2>
+<p class="mute" style="max-width:66ch">Only the first block is needed to start. The country sets the grid emission factor and the currency for the whole tool. The other figures help work out project sizes.</p></div>
+<div class="split"><div id="cityform"></div><div class="sticky"><div class="plane" id="cityside"></div></div></div>
+</section>
+
+<section class="view" id="v-projects">
+<div class="row phd phdrow" style="justify-content:space-between;margin-bottom:14px"><div><p class="kick">Plan</p><h2 style="margin:0">Step 2 · Your projects</h2></div><div class="row"><button class="btn pri sm" data-act="newproj">+ New project</button></div></div>
+<div class="row" style="margin-bottom:14px"><label style="flex:1;min-width:240px;max-width:520px"><select autocomplete="off" id="psel" aria-label="Choose a project"></select></label><button class="btn sm" data-act="dupproj">Copy</button><button class="btn sm" data-act="delproj">Delete</button></div>
+<div id="pbody"></div>
+<details style="margin-top:30px"><summary>All your projects in one table</summary><p class="note">Every project you add appears here by itself, with its figures from the steps above. Open one to change it.</p><p class="note" id="lnote"></p><div class="scroll"><table id="ltable" style="min-width:1000px"></table></div><div id="lold"></div></details>
+</section>
+
+<section class="view" id="v-library">
+<style>
+.secx{margin:0 0 18px;border:1px solid var(--line);padding:10px 14px 14px;background:var(--soft)}.secx>summary{cursor:pointer;padding:4px 0}.secx>summary .note{margin-left:6px}
+.secg{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px;margin-top:10px}
+.sect{display:grid;grid-template-columns:34px minmax(0,1fr);gap:2px 10px;align-items:center;text-align:left;padding:10px 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font:inherit;min-height:64px;transition:border-color .15s,box-shadow .15s}
+.sect:hover,.sect:focus-visible{border-color:var(--ink);box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.sect .ico{grid-row:1/3;width:30px;height:30px;color:var(--good)}.sect b{font-size:15px;line-height:1.2}.sect small{color:var(--mute);font-size:13px}
+.sect .mx{grid-column:1/-1;display:flex;height:4px;margin-top:6px;background:var(--line)}.sect .mx i{display:block;height:100%}
+.sect.on{border:2px solid var(--good);background:var(--gsoft)}.sect.on b{color:var(--good)}
+.mxm{background:#176b42}.mxa{background:#2f7fb5}.mxb{background:#a7c957}.mxe{background:#9a9a92}
+.secdet{margin-top:12px;padding:14px 16px;border:2px solid var(--good);background:var(--bg);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px 24px}
+.secdet h3{grid-column:1/-1;margin:0;font-size:20px;display:flex;align-items:center;gap:8px}.secdet h3 .ico{width:26px;height:26px;color:var(--good)}
+.secdet dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}.secdet dt{color:var(--mute)}.secdet dd{margin:0;font-weight:600}
+.secdet .lgd{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:13px;color:var(--mute)}.secdet .lgd i{display:inline-block;width:10px;height:10px;margin-right:4px;vertical-align:-1px}
+.secdet .row{grid-column:1/-1}
+</style>
+<div class="phd"><p class="kick">Resources</p><h2>Library</h2>
+<p class="mute">Reference lists the tool uses. You only need to come here to change a unit cost, check a grid factor or browse options.</p></div>
+<div class="chips" id="libtabs" style="margin-bottom:16px"></div>
+<details class="secx" id="secxd" open hidden><summary><b>Browse by sector</b> <span class="note">Pick a sector to list its actions and see which funding fits</span></summary><div class="secg" id="secg"></div><div id="secd"></div></details>
+<div id="libbody"></div>
+<div class="abx abcta pgcta"><div><p class="kick gold">Next step</p><h2>Put the sector notes to work</h2><p>Pick a sector you read about here and test a real project in your city: cost, savings, grant need and whether a loan could be repaid.</p></div><div class="abctab"><a class="btn abw1" href="#city">Start a new assessment →</a><div class="abcta2"><a class="btn" href="#home">Open the Dashboard</a><a class="btn" href="#contact">Contact us</a></div></div></div>
+</section>
+</main>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div id="dlgbox"></div></div>
+<div class="tip" id="tip" role="tooltip"></div>
+<div class="toast" id="toast"></div>
+<div id="mbar" aria-live="polite"></div>
+<style id="abkit">
+/* About us look, carried to the other pages. Styling only: no inputs, ids or calculations change. */
+.kick.abname{white-space:normal;overflow-wrap:break-word;max-width:100%}
+#abhelp .hphd{align-items:end;margin-bottom:22px}#abhelp .hphd h2{margin-bottom:0}#abhelp .ablead{margin:0}
+.hpflow{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0;margin:0 0 24px;padding:0;font-size:14px;font-weight:600}
+.hpflow li{border-radius:999px;padding:8px 16px;color:var(--ink)}.hpflow li.hpar{padding:0 8px;color:var(--green);font-weight:400}
+.hpflow .f1{background:var(--bg);border:1px solid var(--line)}.hpflow .f2{background:var(--gsoft)}.hpflow .f3{background:#9fcab2;color:#17231c}.hpflow .f4{background:var(--deep);color:#fff}
+.hpg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.hpc{display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px}
+.hpn{display:flex;align-items:center;gap:12px;margin:0;font-family:"Space Grotesk","Hanken Grotesk",system-ui,sans-serif;font-size:26px;font-weight:600;color:var(--green);line-height:1}.hpn .hpi{width:24px;height:24px}
+.hpc h3{font-size:clamp(18px,1.7vw,21px);line-height:1.3;margin:14px 0 10px}.hpl{color:var(--mute);font-size:14.5px;margin:0 0 12px}
+.hpc ul{margin:0 0 18px;padding-left:1.1em;font-size:14px}.hpc li{margin:.45em 0}
+.hpf{margin:auto 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.hpc.hpd{background:var(--deep);border-color:var(--deep);color:#e8efe9}.hpd .hpn{color:var(--gold)}.hpd h3{color:#fff}.hpd .hpl,.hpd .hpf{color:#a9bdb1}.hpd .hpf{border-top-color:rgba(255,255,255,.14)}
+.hpnote{display:flex;gap:12px;align-items:flex-start;margin:20px 0 0;background:light-dark(#faf3e1,#2a2516);border:1px solid light-dark(#efe0b6,#4a4128);border-radius:14px;padding:16px 20px;font-size:14px}
+.hpnote svg{flex:none;width:20px;height:20px;color:#9a6b00;margin-top:1px}
+@media(max-width:900px){.hpg{grid-template-columns:minmax(0,1fr)}}
+/* My account (demo) */
+.acdemo{background:light-dark(#faf3e1,#2a2516);border:1px solid light-dark(#efe0b6,#4a4128);border-radius:14px;padding:12px 16px;font-size:14px;margin:0 0 20px}
+.acg{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}.acside{display:grid;gap:16px}
+.acform{display:grid;gap:10px}.acform h3,.acside h3{margin:0 0 4px}.acform .btn{justify-self:start}
+.acst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.acs{display:flex;flex-direction:column;gap:4px;border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);color:var(--ink);text-decoration:none;font-size:13.5px}
+.acs b{font-family:"Space Grotesk","Hanken Grotesk",system-ui,sans-serif;font-size:16px}.acs>span:last-child{color:var(--mute)}
+.acs .acn{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);font-weight:700}
+.acs.ok{background:var(--deep);border-color:var(--deep);color:#fff}.acs.ok>span:last-child{color:#bccbc1}.acs.ok .acn{background:var(--gold);border-color:var(--gold);color:#17231c}
+.acs:hover,.acs:focus-visible{box-shadow:0 6px 18px rgba(0,0,0,.08);border-color:var(--green)}
+.ackpi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,180px),1fr));gap:12px}
+.ackpi .kpi{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}.ackpi .kpi span{font-size:13px;color:var(--mute)}.ackpi .kpi b{display:block;font-size:clamp(20px,2.6vw,28px);font-weight:600;color:light-dark(var(--deep2),#9fdcb8)}
+.acps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.acp{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg);display:flex;flex-direction:column}
+.acph{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.acph h4{margin:0;font-size:17px;line-height:1.25}.acph .tag{border-radius:999px;flex:none}
+.acbar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}.acbar i{display:block;height:100%;background:var(--green);border-radius:999px}
+.acmeta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-size:13px;margin:8px 0 12px}.acp .btn{align-self:flex-start;margin-top:auto}
+.acfoot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:26px;padding-top:16px;border-top:1px solid var(--line)}
+@media(max-width:860px){.acg{grid-template-columns:minmax(0,1fr)}.acst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Phones */
+.tour>div:first-child{min-width:0;overflow-wrap:break-word}
+@media(max-width:700px){
+.tour{grid-template-columns:minmax(0,1fr);gap:10px;width:calc(100vw - 16px);max-height:calc(100vh - 96px);overflow-y:auto;padding:12px 14px;bottom:8px;font-size:15px;line-height:1.5}
+.tour .row{justify-content:flex-end;flex-wrap:wrap;gap:8px}
+header.top .bar{gap:6px;flex-wrap:nowrap}
+header.top .bar .btn.sm{padding:0 9px;min-height:40px;font-size:13.5px}
+header.top .brand svg{width:30px;height:30px}
+#undobtn{font-size:0;width:40px;padding:0}#undobtn::before{content:"\21B6";font-size:19px}
+.askbtn{font-size:0;width:52px;height:52px;padding:0;border-radius:50%;right:12px;bottom:12px;display:grid;place-items:center}
+.askbtn::before{content:"?";font-size:24px;font-weight:700}
+footer.sitefoot{padding-bottom:96px}
+}
+@media(max-width:380px){header.top .bar .btn.sm{padding:0 7px;font-size:13px}}
+/* Home cover */
+#v-start .ctag{border-left-color:var(--gold)}
+#v-start .qs>div{background:var(--bg);border:1px solid var(--line);border-radius:14px}
+#v-start .qs svg{color:var(--green)}
+#v-start .qnum{color:var(--green);letter-spacing:.12em}
+/* Dashboard */
+#v-home .kpis{gap:12px;padding:0}
+#v-home .kpi{margin:0;border-radius:14px;background:var(--bg)}
+#v-home .kpi svg{color:var(--green)}
+#v-home .kpi b{color:var(--deep2)}
+@supports (color:light-dark(#000,#fff)){#v-home .kpi b{color:light-dark(var(--deep2),#9fdcb8)}}
+#v-home .pcard{border-radius:14px;overflow:hidden}
+#v-home .pcard:hover,#v-home .pcard:focus-visible{box-shadow:0 6px 18px rgba(0,0,0,.07)}
+#v-home .empty{border-radius:14px}
+#v-home .split>div>details,#v-projects>details{border:1px solid var(--line);border-radius:14px;padding:4px 16px 14px;background:var(--bg)}
+#v-home .pgh{border-bottom:2px solid var(--green);padding-bottom:4px}
+/* Your city and Your projects: step pages */
+.step{border-top-color:var(--green)}
+.step>.num{background:var(--deep);color:var(--gold)}
+.snav button{border-radius:999px}
+.snav button.on{outline-color:var(--green)}
+.snav .ok b{background:var(--green);border-color:var(--green);color:#fff}
+.snav .res{border-radius:999px}
+#v-city .f input,#v-city .f select{border-radius:8px}
+/* Library */
+#v-library .secx{background:var(--cream);border:0;border-radius:16px;padding:12px 18px 18px}
+#v-library .sect{border-radius:12px}
+#v-library .sect:hover,#v-library .sect:focus-visible{border-color:var(--green);box-shadow:0 6px 18px rgba(0,0,0,.07)}
+#v-library .secdet{border-radius:14px}
+/* Resources */
+#v-res .reslist{gap:10px;background:none;border:0}
+#v-res .resit{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+#v-res #reslist h3{border-bottom:2px solid var(--green);padding-bottom:4px}
+#v-res #resadd{border:1px solid var(--line);border-radius:14px;padding:4px 16px 14px}
+/* Guide */
+#v-guide .gb article h3{border-top-color:var(--green)}
+#v-guide .gb nav button{border-radius:0 8px 8px 0}
+#v-guide .gb nav button:hover{border-color:var(--green);background:var(--gsoft)}
+#v-guide .gb .box{background:var(--cream);border-radius:12px}
+/* FAQs */
+#v-faq .faqw h3{border-bottom:2px solid var(--green);padding-bottom:4px}
+#v-faq .faqi{border:1px solid var(--line);border-radius:12px;padding:6px 16px;margin:8px 0;background:var(--bg)}
+#v-faq .faqi[open]{border-color:var(--green)}
+#v-faq #faqq{border-radius:999px;padding:0 18px}
+/* Closing band on the reading pages */
+.pgcta{margin-top:48px}
+/* Site footer as a dark band */
+footer.sitefoot{background:var(--deep);color:#bccbc1;box-shadow:0 0 0 100vmax var(--deep);clip-path:inset(0 -100vmax);margin-top:0}
+footer.sitefoot a,footer.sitefoot .linkbtn,footer.sitefoot .pfname{color:#fff}
+footer.sitefoot .fcols{border-bottom-color:rgba(255,255,255,.14)}
+footer.sitefoot .fcols b{color:var(--gold);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+footer.sitefoot .fcols a,footer.sitefoot .fcols .linkbtn{color:#fff}
+@media print{footer.sitefoot,.pgcta{display:none}}
+</style>
+<footer class="wrap note sitefoot"><nav class="fcols" aria-label="Site links"><div><b>Plan</b><a href="#start">Home</a><a href="#home">Dashboard</a><a href="#account">My account (demo)</a><a href="#city">Your city</a><a href="#projects">Your projects</a></div><div><b>Resources</b><a href="#library">Library</a><a href="#res">Resources</a><a href="#guide">Guide</a></div><div><b>Learn</b><button class="linkbtn" data-act="tour">Demo</button><a href="#faq">FAQs</a></div><div><b>About</b><a href="#about">About us</a><a href="#contact">Contact us</a><button class="linkbtn" data-act="profile">Founder</button><button class="linkbtn" data-act="terms">Terms and conditions</button></div></nav><p>© 2026 Shubh Dhadiwal. CLIMB: Climate Investment Modelling and Bankability.</p><p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">Creative Commons Attribution 4.0 (CC BY 4.0)</a>: free to use and share for any purpose with credit. <button class="linkbtn" data-act="terms">Terms and conditions</button></p><p>Developed by <button type="button" class="pfname" data-act="profile" aria-haspopup="dialog">Shubh Dhadiwal</button> · <a href="https://www.linkedin.com/in/shubh-dhadiwal/" target="_blank" rel="noopener">LinkedIn</a> · Contact, including for commercial use: <a href="https://www.linkedin.com/in/shubh-dhadiwal/">LinkedIn</a> · <a href="#contact">Contact us</a></p></footer>
+

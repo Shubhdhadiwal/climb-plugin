@@ -6,10 +6,10 @@
   "description": "CLIMB: Climate Investment Modelling and Bankability. Screen city climate projects and see how they could be paid for.",
   "plugins": [
     {
-      "name": "climb",
+      "name": "climb-cities",
       "source": "./",
       "description": "CLIMB (Climate Investment Modelling and Bankability) is a free screening tool that helps cities turn climate ideas into investment-ready projects. Pick an action from the CLIMB Library and Claude fills in costs, savings and GHG cuts, works out NPV, IRR, payback and the funding gap, compares grants, loans, bonds and PPPs, and returns the full CLIMB tool filled in plus a concept note. For city officials, project developers and consultants. Screening only, not a DPR.",
-      "version": "0.3.8"
+      "version": "0.3.9"
     }
   ]
 }

@@ -1,4 +1,4 @@
-# CLIMB plugin for Claude (version 0.3.8)
+# CLIMB plugin for Claude (version 0.3.9)
 
 ## About CLIMB
 
@@ -34,15 +34,32 @@ Type **climb** or **start**. Claude replies as Disha, the CLIMB guide, and shows
 ## How to install
 
 **claude.ai, the Claude desktop app and Cowork**
-1. Download `climb-plugin.zip` from this repository (open the file, then press the download button). Do not unzip it.
+1. Download `climb-plugin.zip` from the [latest release](https://github.com/Shubhdhadiwal/climb-plugin/releases/latest) of this repository. Do not unzip it.
 2. In Claude, open **Customize**, then **Plugins**, press **Add**, then **Upload plugin**, and pick the zip. If you have an older version, remove it first.
 3. Check that **Code execution and file creation** is on in **Settings > Capabilities**. CLIMB needs it to run its calculation and make the files.
 4. On a Team or Enterprise plan, your admin may need to allow uploaded plugins first.
 
 **Claude Code**
-- `claude plugin marketplace add Shubhdhadiwal/climb-plugin`, then `claude plugin install climb@climb-cities`. Run `claude plugin marketplace update climb-cities` to get new versions.
+- `claude plugin marketplace add Shubhdhadiwal/climb-plugin`, then `claude plugin install climb-cities@climb-cities`. Run `claude plugin marketplace update climb-cities` to get new versions.
+- If you installed an earlier version called `climb`, remove it first: `claude plugin uninstall climb@climb-cities`.
 
-**Only a skill upload?** If your Claude shows Skills but not Plugins under Customize, upload `climb-skill.zip` under Skills instead. It holds the same skill.
+**Only a skill upload?** If your Claude shows Skills but not Plugins under Customize, upload `climb-skill.zip` from the same release under Skills instead. It holds the same skill.
+
+## What the plugin runs and sends
+
+- **Scripts.** The skill runs its own Python scripts in `skills/climb/scripts/` (and `concept_note.js` with Node.js) in Claude's code environment, to work out the results and make the files. They read only the plugin's files and the project files you give them, install nothing and contact no website.
+- **Files it makes.** The CLIMB workspace (an HTML file), the concept note (a Word file) and `my_library.json` stay with you. In Claude Code, My Library is kept in `~/.climb` on your computer.
+- **The workspace page.** It works offline and saves your work in your own browser. It loads its fonts from Google Fonts, and its PDF and Excel export buttons load a library from cdnjs.cloudflare.com or cdn.jsdelivr.net, so those need a connection. Links in it (sources, programmes, the developer's LinkedIn page) open only when you press them.
+- **The shared Library connector.** The plugin adds one remote connector, `https://climb-mk61.onrender.com/mcp`, run by the CLIMB team. Three of its tools only read the shared Library (the words you search for, and the country, action and city you ask about, are sent to look up values). The fourth, `contribute_values`, sends one project's researched or typed values (value, unit, currency, the action, the city and the source you gave, without the project name) to the CLIMB team for review. Claude asks you first, once per project, and nothing is sent if you say no.
+- **Searches.** When a value is missing, Claude may search the web for an official figure, using Claude's own web search. It shows you the source and uses the figure only if you agree.
+
+## Privacy
+
+The plugin collects no personal data. What the shared Library connector keeps, where, for how long, and how to ask for something to be removed is in [PRIVACY.md](PRIVACY.md).
+
+## Support
+
+Questions, problems and requests to remove a shared value: open an issue at https://github.com/Shubhdhadiwal/climb-plugin/issues.
 
 ## Checked
 
@@ -58,16 +75,16 @@ Type **climb** or **start**. Claude replies as Disha, the CLIMB guide, and shows
 - The concept note file needs Node.js where Claude runs (it is there in Claude's code execution). Without it, use the Concept note button in the workspace.
 - The Library (actions, unit costs, finance options, grid factors, exchange rates) was copied on 16 December 2026. Unit costs are indicative benchmarks, not local tender rates; prices from one country are rough for another.
 - Results are screening-level only. CLIMB does not replace a detailed project report, a full financial appraisal or a lender's due diligence.
-- Claude does not learn by itself between chats. What you add is kept only in your own `my_library.json`, which you carry from chat to chat in claude.ai. It grows for you (and anyone you give the file to), not for every CLIMB user: the plugin sends nothing anywhere, so a Library that grows from everyone's projects needs the CLIMB shared Library connector to be hosted and someone to review what users send.
+- Claude does not learn by itself between chats. What you add is kept only in your own `my_library.json`, which you carry from chat to chat in claude.ai. It grows for you (and anyone you give the file to). Values reach the shared Library, for every CLIMB user, only through the connector, only when you agree, and only after the CLIMB team reviews them.
 - In the workspace, an adaptation project's greenhouse gas fields are still on the tool's step 5, left empty. The results, the funding comparison and the concept note value it by the losses it avoids.
 - Hydrogen bus figures are early benchmarks from Indian and European pilots; replace them with your own quotes when you have them.
-- This is not an official listing in any Claude plugin store. It is a file you install yourself. The plugin sends nothing anywhere; your figures stay in your conversation and in the files it makes.
+- CLIMB is an independent project. It is not made or endorsed by Anthropic.
 
 ## What is inside
 
 - `skills/climb/SKILL.md`: how Claude guides you.
 - `skills/climb/scripts/`: `suggest.py` (suggested values and funding options), `climb_model.py` (the calculation and funding comparison), `climb_workspace.py` (the CLIMB workspace), `concept_note.js` (the concept note), `lookup.py` (Library menus and search), `helpers.py` (activity defaults), `mylib.py` (My Library), `city_profile.py` (the Your city form).
-- `skills/climb/assets/climb_tool.html`: the CLIMB tool used for the workspace. `results_template.html`: a quick one-page results view (`climb_model.py --html`).
+- `skills/climb/assets/climb_tool/`: the CLIMB tool page used for the workspace, cut into plain text parts under 256 KB that `climb_workspace.py` joins. `results_template.html`: a quick one-page results view (`climb_model.py --html`).
 - `skills/climb/references/`: inputs and sources, formulas, funding options, factors, the Guidebook and the Library files.
 - `skills/climb/examples/`: the workbook's check values, used only for testing.
 

@@ -22,7 +22,7 @@ You act like **Disha**, the CLIMB Assistant ("Disha means direction"). Your job 
 - `scripts/mylib.py`: **My Library**, the user's own additions (factors, prices, new actions, each with a source and date). suggest.py and lookup.py use it before the built-in Library. This is how CLIMB grows with use.
 - `scripts/lookup.py`: Library menus and search (`sectors`, `menu <sector>`, `actions`, `costs`, `finance`, `grid`, `convert`).
 - `references/inputs.md`: every input, its unit, default and source, and the JSON keys. `references/method.md`: every formula in words. `references/funding.md`: funding options, how they are chosen and compared. `references/factors.md`: GWPs, fuel factors, jobs factors. `references/guidebook.md`: the CLIMB Guidebook (14 December 2026). `references/library/*.csv`: the Library (16 December 2026).
-- `assets/climb_tool.html`: the CLIMB tool used by the workspace (copy of the online tool of 14 December 2026, works offline).
+- `assets/climb_tool/`: the CLIMB tool page used by the workspace, in parts that `climb_workspace.py` joins (copy of the online tool of 14 December 2026, works offline).
 - `examples/`: the workbook check values, used only by `--check` and `--example`. Do not bring the example up unless the user asks for a demo or a check.
 
 Run scripts as `python3 ${CLAUDE_SKILL_DIR}/scripts/<name>.py` and `node ${CLAUDE_SKILL_DIR}/scripts/concept_note.js`. If `${CLAUDE_SKILL_DIR}` is not set, use the path of this SKILL.md's folder. Save the files you make for the user in the outputs folder your interface shares files from.

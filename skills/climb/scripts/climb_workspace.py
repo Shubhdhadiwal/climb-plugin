@@ -148,9 +148,20 @@ def seed(data):
     return {'key': key, 'profile': profile, 'settings': settings, 'projects': tp, 'open': 'projects'}
 
 
+def tool_page():
+    """The CLIMB tool page. It is one file (assets/climb_tool.html) or, in the directory
+    copy, plain text parts under 256 KB each (assets/climb_tool/part-01.html, ...), joined in order."""
+    one = os.path.join(HERE, '..', 'assets', 'climb_tool.html')
+    if os.path.exists(one):
+        return open(one, encoding='utf-8').read()
+    d = os.path.join(HERE, '..', 'assets', 'climb_tool')
+    parts = sorted(f for f in os.listdir(d) if f.startswith('part-') and f.endswith('.html'))
+    return ''.join(open(os.path.join(d, f), encoding='utf-8').read() for f in parts)
+
+
 def write(data, path):
     s = seed(data)
-    tpl = open(os.path.join(HERE, '..', 'assets', 'climb_tool.html'), encoding='utf-8').read()
+    tpl = tool_page()
     js = '<script>window.CLIMB_SEED=' + json.dumps(s, default=str).replace('</', '<\\/') + ';</script>'
     assert '<!--CLIMB_SEED-->' in tpl
     with open(path, 'w', encoding='utf-8') as fh:
