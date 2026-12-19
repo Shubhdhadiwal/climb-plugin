@@ -21,5 +21,6 @@
     "municipal finance",
     "screening"
   ],
-  "repository": "https://github.com/Shubhdhadiwal/climb-plugin"
+  "repository": "https://github.com/Shubhdhadiwal/climb-plugin",
+  "privacyPolicyUrl": "https://github.com/Shubhdhadiwal/climb-plugin/blob/main/PRIVACY.md"
 }
