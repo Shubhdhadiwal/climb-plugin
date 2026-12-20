@@ -61,23 +61,27 @@ The plugin collects no personal data. What the shared Library connector keeps, w
 
 Questions, problems and requests to remove a shared value: open an issue at https://github.com/Shubhdhadiwal/climb-plugin/issues.
 
-## Checked
+## Understanding the limitations
 
-- The calculation was checked against all 43 values on the Check sheet of the CLIMB offline workbook, and the workbook recalculated in LibreOffice for 308 of 308 values across four projects. This public copy checks itself against a made-up sample town instead (`python3 skills/climb/scripts/climb_model.py --check`), because the workbook's own example uses a city's draft figures.
-- The Python calculation and the CLIMB tool inside the workspace give the same figures (134 of 138 values across six test projects; of the other four, two are labels, one is an edge case where a loan runs longer than the project's life, and one is the small-project funding pick described below, where the calculation script also prints CLIMB's original pick for checking).
-- The concept note is written by the CLIMB tool's own code, so its wording and figures are the online tool's.
+CLIMB is designed for preliminary project screening and decision support. Its results should be interpreted as indicative assessments based on the information and assumptions entered by the user.
 
-## Honest limits
+- It does not replace a detailed project report (DPR), feasibility study, detailed financial appraisal, environmental and social due diligence, credit assessment or lender approval.
+- Financing scenarios are illustrative and do not represent funding commitments or offers from financial institutions.
+- Unit costs, emission factors and other reference values are indicative benchmarks and should be reviewed and localised before being used for investment decisions.
+- The quality of the results depends on the accuracy, completeness and suitability of the input data.
 
-- The workspace is a copy of the online CLIMB tool as of **17 December 2026** (with the Finance lab, stress test, capital structure, Urban Challenge Fund check, wastewater helper and Disha, who answers from the Guidebook in this copy). Later changes to the online tool are not in it. The developer's email address was taken out of it; the contact page points to LinkedIn.
-- Two changes from the online tool, from testing: for a project under about 250,000 USD, the most suitable funding option prefers one with no loan; and the concept note's duration row shows build time and operating life separately.
-- The workspace's PDF and Excel export buttons load a library from the internet, so they need a connection. Everything else works offline.
-- The concept note file needs Node.js where Claude runs (it is there in Claude's code execution). Without it, use the Concept note button in the workspace.
-- The Library (actions, unit costs, finance options, grid factors, exchange rates) was copied on 16 December 2026. Unit costs are indicative benchmarks, not local tender rates; prices from one country are rough for another.
-- Results are screening-level only. CLIMB does not replace a detailed project report, a full financial appraisal or a lender's due diligence.
-- Claude does not learn by itself between chats. What you add is kept only in your own `my_library.json`, which you carry from chat to chat in claude.ai. It grows for you (and anyone you give the file to). Values reach the shared Library, for every CLIMB user, only through the connector, only when you agree, and only after the CLIMB team reviews them.
-- In the workspace, an adaptation project's greenhouse gas fields are still on the tool's step 5, left empty. The results, the funding comparison and the concept note value it by the losses it avoids.
-- Hydrogen bus figures are early benchmarks from Indian and European pilots; replace them with your own quotes when you have them.
+## Terms and conditions
+
+Plain-language draft, not reviewed by a lawyer. These follow the terms on the CLIMB website (last updated 12 December 2026).
+
+- **What the tool is for.** Early screening of city climate projects and learning. It is not financial, investment, tax or legal advice, and it is not a full project appraisal.
+- **Reference data.** Unit costs, prices, grid factors, exchange rates and other reference values are indicative and may be out of date. Check them against local sources before you rely on them.
+- **Your inputs.** You are responsible for the figures you enter and for how you use the results.
+- **No warranty, no liability.** The tool is provided as it is, without any warranty. The developer is not liable for any loss or decision made using it.
+- **Your data.** Your entries stay in your Claude conversation and in the files the plugin makes for you. They reach the CLIMB shared Library only if you agree, as described under Privacy.
+- **Licence.** © 2026 Shubh Dhadiwal. Licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may use, share and adapt it for any purpose if you credit the developer.
+- **Third-party data.** The licence does not automatically cover third-party datasets, external resources, trademarks or other materials that may carry separate terms.
+- **Changes.** These terms may change. The version shown here applies from its date.
 - CLIMB is an independent project. It is not made or endorsed by Anthropic.
 
 ## What is inside
