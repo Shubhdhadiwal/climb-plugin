@@ -1,4 +1,4 @@
-# CLIMB plugin for Claude (version 0.3.9)
+# CLIMB plugin for Claude (version 0.3.10)
 
 ## About CLIMB
 
